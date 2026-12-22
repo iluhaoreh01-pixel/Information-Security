@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Справочник по информационной безопасности</title>
+<meta name="claude:search" content="Многостраничный русскоязычный справочник по информационной безопасности: оборудование, угрозы, сети, криптография, законы и стандарты, словарь. Есть вкладки, перекрёстные ссылки, поиск и чек-лист.">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--text:#17202b;--muted:#5d6b7c;--line:#dde3ea;--accent:#0b6bcb;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#18202a;--text:#e8edf3;--muted:#9aa8b8;--line:#2a3542;--accent:#63b0ff;--on:#0f141b}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-wrap:break-word}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.top{display:flex;gap:10px;align-items:center;padding-top:10px}
+.top a{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+input[type=search]{min-width:0;font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+#burger{margin-left:auto;flex:none;width:44px;height:44px;font-size:1.5rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.top{padding-bottom:8px}
+.search{padding-bottom:10px}
+.search input{width:100%}
+nav{position:absolute;top:100%;right:0;left:0;max-height:70vh;overflow-y:auto;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 12px 24px #0004}
+nav[hidden]{display:none}
+nav a{display:block;padding:13px 20px;border-top:1px solid var(--line);text-decoration:none;color:var(--text)}
+nav a.on{background:var(--accent);color:var(--on)}
+main{padding-top:18px;padding-bottom:40px;min-height:70vh}
+h1{font-size:1.6rem;line-height:1.2;margin-bottom:10px}
+h2{font-size:1.15rem;margin:22px 0 8px}
+p{margin-bottom:10px}
+ul{padding-left:20px;margin-bottom:10px}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--text)}
+.card small{display:block;color:var(--muted);margin-top:4px}
+.scroll{overflow-x:auto}
+.cards.one{grid-template-columns:1fr}
+.btn{display:block;width:100%;text-align:center;background:var(--accent);color:var(--on);border:0;border-radius:12px;padding:13px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+progress{width:100%;height:14px;accent-color:var(--accent);margin-bottom:12px}
+fieldset{border:0;margin-bottom:18px}
+legend{font-weight:600;margin-bottom:8px}
+label.right{border-color:#1a9e50;background:#1a9e5030}
+label.wrong{border-color:#d64040;background:#d6404030}
+table{border-collapse:collapse;width:100%;min-width:420px;margin-bottom:10px}
+td,th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;background:var(--card)}
+label{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:6px}
+main{padding-bottom:150px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-90deg)}70%{transform:scale(1.35)}to{opacity:1;transform:none}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes pulse{50%{transform:scale(1.1)}}
+main.in>*{animation:rise .4s both}
+.card,.btn,label{transition:transform .15s,box-shadow .15s,background .2s}
+.card:hover,label:hover{box-shadow:0 6px 18px #0002;transform:translateY(-2px)}
+.card:active,.btn:active{transform:scale(.97)}
+nav:not([hidden]){animation:rise .25s}
+.btn.ghost{background:var(--card);color:var(--accent);border:1px solid var(--accent)}
+#count{position:sticky;top:118px;z-index:1;background:var(--accent);color:var(--on);width:max-content;margin:0 0 12px auto;padding:4px 12px;border-radius:99px;font-size:.85rem}
+.result{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 14px;margin-bottom:14px;animation:rise .5s both;scroll-margin-top:130px}
+#result{scroll-margin-top:130px}
+.ring{--p:0;width:150px;height:150px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--card) 60%,#0000 61%),conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.ring b{font-size:2.1rem}
+.stars{font-size:2.4rem;color:var(--line)}
+.stars span{display:inline-block;margin:0 4px}
+.stars .lit{color:#f5b301;animation:pop .6s both}
+.confetti{position:fixed;top:-12px;width:8px;height:12px;z-index:9;pointer-events:none;animation:fall 2.4s ease-in forwards}
+#bot{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);font-size:1.7rem;box-shadow:0 6px 18px #0005;z-index:5;cursor:pointer;padding:3px}
+#bot .face{animation:hover 3s ease-in-out infinite}
+#chat{position:fixed;right:10px;left:10px;bottom:84px;max-width:380px;margin-left:auto;height:min(460px,65vh);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 34px #0006;z-index:5;animation:rise .25s}
+#chat[hidden]{display:none}
+.chead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+#chat button{font:inherit;cursor:pointer;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+#log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{align-self:flex-start;max-width:88%;background:var(--bg);border-radius:12px;padding:8px 12px;animation:rise .25s}
+.msg.me{align-self:flex-end;background:var(--accent);color:var(--on)}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:0 10px 8px}
+#chips button{flex:none;font-size:.85rem}
+#form{display:flex;gap:6px;padding:0 10px 10px}
+#form input{flex:1;min-width:0;font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+@keyframes hover{50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes chew{50%{transform:scaleY(.25)}}
+@keyframes tilt{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes jump{50%{transform:translateY(-12%) rotate(6deg)}}
+@keyframes glow{50%{opacity:.3}}
+.face{display:block;width:100%;height:100%}
+.face.big{width:64px;height:64px;flex:none;cursor:pointer}
+.face svg{width:100%;height:100%;overflow:visible}
+.face .eyes,.face .talk,.face .o{fill:var(--glow,#5ee6ff)}
+.face .line{fill:none;stroke:var(--glow,#5ee6ff);stroke-width:4;stroke-linecap:round}
+.face .lamp{fill:var(--glow,#5ee6ff)}
+.face .mouth,.face .joy,.face .shut,.face .brows{display:none}
+.face .open{animation:blink 4s infinite;transform-origin:50px 49px}
+.face .talk{transform-origin:50px 66px;animation:chew .28s infinite}
+[data-mood=calm] .smile,[data-mood=happy] .smile,[data-mood=joy] .smile,[data-mood=sad] .sad,[data-mood=wow] .o,[data-mood=think] .o,[data-mood=talk] .talk,[data-mood=sleep] .o{display:inline}
+[data-mood=happy] .open,[data-mood=joy] .open,[data-mood=sleep] .open{display:none}
+[data-mood=happy] .joy,[data-mood=joy] .joy,[data-mood=sleep] .shut,[data-mood=sad] .brows{display:inline}
+[data-mood=think] svg{animation:tilt 1s ease-in-out infinite}
+[data-mood=think] .lamp{fill:#f5b301;animation:glow .4s infinite}
+[data-mood=joy] svg{animation:jump .45s ease-in-out infinite}
+[data-mood=joy] .lamp{fill:#3ddc84}
+[data-mood=sad] .lamp{fill:#ff6b6b}
+[data-mood=sleep] svg{opacity:.75}
+.chead{gap:8px}
+.chead b{flex:1}
+#bot{width:78px;height:118px;border-radius:0;background:none;box-shadow:none;padding:0;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));filter:drop-shadow(0 5px 6px #0006);animation:none}
+#chat{bottom:134px;height:min(440px,calc(100vh - 220px))}
+#chat select{margin:8px 10px 0;font:inherit;font-size:.85rem;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+#chat select[hidden]{display:none}
+.armL{transform-origin:18px 97px;transition:transform .3s}
+.armR{transform-origin:82px 97px;transition:transform .3s}
+@keyframes wave{0%,100%{transform:rotate(-125deg)}50%{transform:rotate(-165deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}15%{transform:translateY(3px) scaleY(.94)}50%{transform:translateY(-28px)}80%{transform:translateY(2px) scaleY(.96)}}
+@keyframes dance{25%{transform:rotate(-9deg) translateX(-4px)}75%{transform:rotate(9deg) translateX(4px)}}
+@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes swing{50%{transform:rotate(18deg)}}
+#bot svg{transform-origin:50% 100%}
+#bot[data-act=wave] .armR{animation:wave .6s ease-in-out infinite}
+#bot[data-act=jump] .face{animation:hop .9s ease-in-out 2}
+#bot[data-act=dance] .face{animation:dance .7s ease-in-out infinite}
+#bot[data-act=dance] .armL{animation:swing .7s infinite}
+#bot[data-act=dance] .armR{animation:swing .7s reverse infinite}
+#bot[data-act=shake] .face{animation:no .4s linear 4}
+#bot [data-mood=joy] .armL{transform:rotate(145deg)}
+#bot [data-mood=joy] .armR{transform:rotate(-145deg)}
+#bot [data-mood=talk] .armL{animation:swing 1.1s ease-in-out infinite}
+#bot [data-mood=think] .armR{transform:rotate(-40deg)}
+body{background:var(--bg)}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:320px;height:320px;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none}
+body::before{background:#3b82f6;top:10%;left:-120px;animation:drift 14s ease-in-out infinite alternate}
+body::after{background:#a855f7;bottom:5%;right:-120px;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(90px,120px) scale(1.25)}}
+@keyframes flow{to{background-position:200% 0}}
+@keyframes shine{50%{transform:translateY(-8px) rotate(6deg);filter:drop-shadow(0 0 18px #fff)}}
+header::after{content:"";display:block;height:3px;background:linear-gradient(90deg,#3b82f6,#a855f7,#06b6d4,#3b82f6);background-size:200% 100%;animation:flow 4s linear infinite}
+.hero{text-align:center;color:#fff;border-radius:22px;padding:28px 18px;margin-bottom:18px;background:linear-gradient(120deg,#1d4ed8,#7c3aed,#0e7490,#1d4ed8);background-size:200% 100%;animation:flow 9s linear infinite;box-shadow:0 12px 30px #3b82f655}
+.hero h1{font-size:1.8rem}
+.hero .shield{font-size:3.4rem;display:inline-block;animation:shine 3s ease-in-out infinite}
+.btn{background:linear-gradient(110deg,#2563eb,#7c3aed);color:#fff}
+.btn.light{background:#fff;color:#1d4ed8}
+.btn.red{background:#c62f2f}.btn.green{background:#12803d}
+.card{border-radius:16px;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(90deg,#0000,#7c9cff33,#0000);transform:skewX(-20deg);transition:left .6s}
+.card:hover::after,.card:active::after{left:130%}
+.card .ico{display:block;font-size:2.2rem;animation:hover 3s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(24px) scale(.97);transition:opacity .5s,transform .5s}
+.reveal.show{opacity:1;transform:none}
+.hint{font:inherit;font-size:.85rem;margin-bottom:8px;padding:5px 12px;border-radius:99px;border:1px dashed #d98a00;background:#f5b30122;color:var(--text);cursor:pointer}
+label.gone{opacity:.35;text-decoration:line-through}
+.mail{background:var(--card);border:1px solid var(--line);border-left:5px solid #7c3aed;border-radius:14px;padding:16px;margin:10px 0 14px;animation:rise .4s;min-height:56px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.tile{display:block;width:100%;text-align:left;font:inherit;font-size:.92rem;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;transition:transform .15s,border-color .2s}
+.tile:active{transform:scale(.96)}
+.tile.sel{border-color:#7c3aed;transform:scale(1.03)}
+.tile.ok{border-color:#1a9e50;background:#1a9e5030;animation:rise .3s;pointer-events:none}
+.tile.bad{border-color:#d64040;animation:no .3s 2}
+.big{font-size:3rem;animation:pop .6s}
+.field{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+#key{width:100%}
+.meter{height:12px;background:var(--line);border-radius:99px;margin:12px 0;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .4s,background .4s}
+.top #back{flex:none;width:44px;height:44px;font:inherit;font-size:1.4rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;animation:slide .3s}
+.top #back[hidden]{display:none}
+@keyframes slide{from{opacity:0;transform:translateX(-16px)}}
+#bot{touch-action:none;cursor:grab;transition:rotate .25s}
+#bot[hidden],#hide[hidden],#unhide[hidden]{display:none}
+#bot.held{cursor:grabbing}
+#hide,#unhide{position:fixed;z-index:6;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;box-shadow:0 3px 10px #0004}
+#hide{right:6px;bottom:calc(126px + env(safe-area-inset-bottom,0px));width:28px;height:28px;font-size:.8rem}
+#unhide{right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:46px;height:46px;font-size:1.4rem;animation:pop .5s}
+#bot svg{animation:breathe 2.6s ease-in-out infinite}
+#bot .head{transform-origin:50px 88px;rotate:var(--tilt,0deg);transition:rotate .35s cubic-bezier(.3,1.8,.5,1);animation:bob 2.6s ease-in-out infinite}
+#bot .eyes{translate:var(--ex,0) var(--ey,0);transition:translate .15s}
+#bot .armL{animation:sway 2.6s ease-in-out infinite}
+#bot .armR{animation:sway 2.6s ease-in-out infinite reverse}
+#bot .lamp{transform-origin:50px 22px;animation:wobble 1.7s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.035 .965}}
+@keyframes bob{50%{translate:0 3px}}
+@keyframes sway{0%,100%{rotate:-6deg}50%{rotate:9deg}}
+@keyframes wobble{25%{translate:-3px 0}75%{translate:3px 0}}
+@keyframes hop{0%,100%{transform:none}14%{transform:scale(1.18,.8)}45%{transform:translateY(-34px) scale(.88,1.15)}72%{transform:scale(1.2,.78)}86%{transform:scale(.95,1.05)}}
+@keyframes land{25%{transform:scale(1.3,.7)}55%{transform:scale(.85,1.18)}80%{transform:scale(1.08,.93)}}
+@keyframes spin{15%{transform:scale(1.1,.88)}80%{transform:rotateY(360deg) translateY(-10px)}100%{transform:rotateY(360deg)}}
+@keyframes stretch{35%{transform:scale(.88,1.16)}65%{transform:scale(1.08,.93)}}
+@keyframes peek{30%,70%{transform:translateX(22px) rotate(-24deg)}}
+#bot .face{transform-origin:50% 100%}
+#bot[data-act=land] .face{animation:land .7s ease-out}
+#bot[data-act=spin] .face{animation:spin 1.1s ease-in-out}
+#bot[data-act=stretch] .face{animation:stretch .6s ease-in-out}
+#bot[data-act=peek] .face{animation:peek 1.7s cubic-bezier(.3,1.6,.5,1)}
+#bot.held .legs{transform-origin:50px 122px;animation:sway .35s infinite}
+.pic{display:block;width:100%;max-height:420px;margin:0 auto;border-radius:14px;background:#e8f0fa;touch-action:manipulation;animation:rise .4s}
+.spot{cursor:pointer}
+.spot.hit{filter:drop-shadow(0 0 5px #12a150) drop-shadow(0 0 2px #12a150);animation:found .6s}
+.spot.glow{animation:glow .5s 5;filter:drop-shadow(0 0 8px #f5b301)}
+@keyframes found{50%{opacity:.3}}
+.flow{stroke-dasharray:7 6;animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-26}}
+.tile:disabled{opacity:.5;cursor:default}
+.cards .tile{text-align:center}
+.toast{position:fixed;left:12px;right:12px;top:12px;z-index:10;max-width:460px;margin:0 auto;padding:14px 18px;border-radius:16px;color:#fff;font-weight:600;background:linear-gradient(110deg,#2563eb,#7c3aed);box-shadow:0 10px 30px #0006;animation:drop 4.2s both;pointer-events:none}
+@keyframes drop{0%{opacity:0;transform:translateY(-30px)}10%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-30px)}}
+.catalog{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.skin{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;animation:rise .4s both}
+.skin.on{border-color:#7c3aed;box-shadow:0 0 0 3px #7c3aed44}
+.skin small{color:var(--muted);line-height:1.35}
+.skin .btn{margin-top:auto;padding:9px}
+.skin .btn:disabled{background:var(--line);color:var(--muted);cursor:default}
+.face.preview{width:100px;height:152px}
+.skin.locked .preview{filter:grayscale(1);opacity:.45}
+.skin.golden{border-color:#e6b319;background:linear-gradient(160deg,#f5b30133,var(--card) 60%)}
+.face.gold{animation:goldglow 1.8s ease-in-out infinite}
+.skin.locked .face.gold{animation:none}
+@keyframes goldglow{50%{filter:drop-shadow(0 0 10px #ffc933)}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap top"><button id="back" aria-label="Назад" hidden>←</button><a href="#home">🛡 ИБ-справочник</a><button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="tabs">☰</button></div>
+<div class="wrap search"><input type="search" id="q" placeholder="Поиск" aria-label="Поиск по справочнику"></div>
+<nav id="tabs" hidden></nav>
+</header>
+<main class="wrap" id="app"></main>
+<button id="bot" aria-label="Открыть помощника"><span class="face" data-mood="calm"></span></button>
+<button id="hide" aria-label="Скрыть помощника">✕</button>
+<button id="unhide" aria-label="Вернуть помощника" hidden>🤖</button>
+<section id="chat" hidden aria-label="Помощник">
+<div class="chead"><span class="face big" data-mood="calm"></span><b>Бип, помощник</b><button id="mute" aria-label="Звук">🔊</button><button id="close" aria-label="Закрыть">✕</button></div>
+<select id="voice" aria-label="Голос помощника" hidden></select>
+<select id="tone" aria-label="Манера речи"><option value="clear">Манера: чёткая</option><option value="soft">Манера: мягкая</option><option value="fast">Манера: бодрая</option></select>
+<div id="log" aria-live="polite"></div>
+<div id="chips"><button>Что такое фишинг?</button><button>Мой прогресс</button><button>Резервные копии</button></div>
+<form id="form"><input id="ask" placeholder="Ваш вопрос" aria-label="Ваш вопрос" autocomplete="off"><button aria-label="Отправить">➤</button></form>
+</section>
+<script>
+// [[id|текст]] в статьях превращается в ссылку
+const S=[["home","Главная"],["course","Обучение"],["games","Тренажёры"],["skins","Каталог скинов"],["basics","Основы"],["hardware","Оборудование"],["software","Средства защиты"],["networks","Сети"],["threats","Угрозы"],["crypto","Криптография"],["law","Законы"],["response","Инциденты"],["career","Профессия"],["glossary","Словарь"],["checklist","Чек-лист"]];
+const P={};
+function page(id,sec,title,lead,body){P[id]={sec,title,lead,body}}
+const ul=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+const tb=(h,r)=>"<div class='scroll'><table><tr>"+h.map(x=>"<th>"+x+"</th>").join("")+"</tr>"+r.map(c=>"<tr>"+c.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</table></div>";
+const h=t=>"<h2>"+t+"</h2>";
+
+// Основы
+page("cia","basics","Триада КЦД","Три свойства информации, которые защищает безопасность.",
+tb(["Свойство","Смысл","Чем защищают"],[["Конфиденциальность","Доступ только у тех, кому положено","[[encryption|Шифрование]], [[access|контроль доступа]]"],["Целостность","Данные не изменены незаметно","[[hashing|Хеши]], [[signature|подпись]]"],["Доступность","Сервис работает, когда нужен","[[backup|Резервные копии]], [[power|ИБП]], защита от [[ddos|DDoS]]"]]));
+page("risk","basics","Управление рисками","Защищают не всё одинаково, а по величине риска.",
+h("Порядок действий")+ul(["Составить перечень активов: данные, системы, люди","Определить угрозы и уязвимости","Оценить вероятность и ущерб","Выбрать: снизить, передать, принять или избежать","Регулярно пересматривать"])+"<p>Связано: [[iso|ISO 27001]], [[incident|реагирование на инциденты]].</p>");
+page("access","basics","Контроль доступа","Кто вы, что вам можно и что вы делали.",
+tb(["Этап","Вопрос"],[["Идентификация","Кто вы?"],["Аутентификация","Докажите"],["Авторизация","Что разрешено?"],["Учёт","Что сделано?"]])+h("Модели")+ul(["DAC: права назначает владелец","MAC: метки конфиденциальности","RBAC: права по ролям","ABAC: по атрибутам (время, место, устройство)"])+"<p>Главный принцип: минимально необходимые права. См. [[mfa|многофакторную аутентификацию]] и [[zerotrust|Zero Trust]].</p>");
+page("mfa","basics","Многофакторная аутентификация","Два и более разных доказательства личности.",
+ul(["Знание: пароль, PIN","Владение: телефон, [[tokens|аппаратный токен]]","Свойство: отпечаток, лицо"])+"<p>Ключи FIDO2 и passkey устойчивы к [[phishing|фишингу]]. Коды из SMS — самый слабый вариант.</p>");
+
+// Оборудование
+page("ngfw","hardware","Межсетевой экран (NGFW)","Фильтрует трафик на границе сети и между сегментами.",
+h("Виды")+tb(["Тип","Что проверяет"],[["Пакетный фильтр","Адреса и порты"],["С отслеживанием состояний","Соединения целиком"],["NGFW","Приложения, пользователей, содержимое"],["[[waf|WAF]]","Запросы к веб-приложениям"]])+h("Производители")+ul(["Мировые: Fortinet, Palo Alto Networks, Check Point, Cisco","Российские: UserGate, Код Безопасности («Континент»), ИнфоТеКС (ViPNet), Positive Technologies (PT NGFW)"])+"<p>См. также [[segmentation|сегментацию сети]].</p>");
+page("ids","hardware","IDS и IPS","Обнаружение и предотвращение вторжений.",
+ul(["IDS только сообщает, IPS ещё и блокирует","NIDS следит за сетью, HIDS — за отдельным узлом","Методы: сигнатуры и поиск аномалий"])+"<p>Примеры: Suricata, Snort, Zeek. События передаются в [[siem|SIEM]].</p>");
+page("waf","hardware","WAF","Защита веб-приложений от атак на уровне HTTP.",
+"<p>Может быть устройством, программой или облачным сервисом. Снижает риск атак из [[owasp|OWASP Top 10]], но не заменяет исправление кода.</p>"+ul(["Примеры: ModSecurity, PT Application Firewall, Cloudflare WAF"]));
+page("antiddos","hardware","Защита от DDoS","Очистка трафика от вредоносной нагрузки.",
+ul(["Локальные устройства у входа в сеть","Облачные центры очистки","Гибридная схема: локально плюс облако при больших атаках"])+"<p>Об атаке: [[ddos|DDoS]].</p>");
+page("hsm","hardware","HSM","Аппаратный модуль для хранения ключей и криптоопераций.",
+"<p>Закрытый ключ не покидает устройство; при вскрытии корпуса ключи уничтожаются. Применяют в банках, удостоверяющих центрах, для [[signature|подписи]] и [[pki|PKI]].</p>");
+page("tokens","hardware","Токены и смарт-карты","Личные носители ключей.",
+ul(["Рутокен, JaCarta — электронная подпись и вход в системы","YubiKey и другие FIDO2-ключи","TPM — чип на материнской плате, хранит ключи устройства"])+"<p>Связано: [[mfa|MFA]].</p>");
+page("diode","hardware","Диод данных","Передача строго в одну сторону на физическом уровне.",
+"<p>Используется в промышленных и закрытых сетях: данные уходят наружу, обратного канала нет. Дополняет [[segmentation|сегментацию]].</p>");
+page("vpngw","hardware","Криптошлюз и VPN","Шифрованные каналы между площадками и пользователями.",
+ul(["Site-to-site: связь офисов","Удалённый доступ сотрудников","Протоколы: IPsec, TLS, WireGuard"])+"<p>См. [[encryption|шифрование]] и [[gost|ГОСТ-алгоритмы]].</p>");
+page("physical","hardware","Физическая защита","Кто может подойти к серверу, тот опаснее хакера.",
+ul(["СКУД: пропуска, турникеты, биометрия","Видеонаблюдение и охранная сигнализация","Замки на стойках, опечатывание портов","Газовое пожаротушение в серверной","Шредеры и уничтожители дисков"]));
+page("power","hardware","Питание и резервирование","Часть свойства «доступность».",
+ul(["ИБП на время переключения","Дизель-генератор для долгих отключений","Два блока питания в серверах","RAID защищает от отказа диска, но не заменяет [[backup|копии]]"]));
+
+// Средства защиты
+page("edr","software","Антивирус, EDR, XDR","Защита рабочих станций и серверов.",
+tb(["Класс","Что делает"],[["Антивирус","Ищет известное вредоносное ПО"],["EDR","Следит за поведением, расследует, изолирует узел"],["XDR","Объединяет узлы, сеть, почту, облако"]])+"<p>Против [[malware|вредоносного ПО]] и [[ransomware|шифровальщиков]].</p>");
+page("siem","software","SIEM и SOAR","Сбор и разбор событий со всей инфраструктуры.",
+ul(["SIEM собирает логи и строит корреляции","SOAR запускает автоматические сценарии реакции","SOC — команда, которая за этим следит"])+"<p>Примеры: MaxPatrol SIEM, KUMA, Splunk, Wazuh. См. [[incident|инциденты]].</p>");
+page("dlp","software","DLP","Предотвращение утечек данных.",
+"<p>Контролирует почту, мессенджеры, USB и печать. Примеры: InfoWatch, Solar Dozor, СёрчИнформ. Внедрять с уведомлением сотрудников и в рамках [[pdn|закона]].</p>");
+page("pam","software","IAM и PAM","Управление учётными записями и привилегиями.",
+ul(["IAM: создание и отзыв доступов, единый вход","PAM: сейф паролей администраторов и запись сессий"])+"<p>Основа — [[access|контроль доступа]].</p>");
+page("scanner","software","Сканеры уязвимостей","Находят слабые места раньше нарушителя.",
+ul(["MaxPatrol VM, RedCheck, OpenVAS, Nessus","Nmap — инвентаризация портов своей сети"])+"<p>Сканировать можно только свои системы или с письменного разрешения. Далее — управление обновлениями.</p>");
+page("backup","software","Резервное копирование","Последняя линия защиты.",
+"<p>Правило 3-2-1: три копии, два типа носителей, одна в другом месте. Хорошо, если одна копия неизменяемая или отключённая.</p>"+ul(["RPO — сколько данных можно потерять","RTO — за сколько надо восстановиться","Восстановление нужно регулярно проверять"]));
+
+// Сети
+page("osi","networks","Модель OSI и атаки","На каждом уровне свои угрозы и защита.",
+tb(["Уровень","Угроза","Защита"],[["7 Приложения","Инъекции, фишинг","[[waf|WAF]], обучение"],["4 Транспортный","SYN-flood","[[antiddos|Anti-DDoS]]"],["3 Сетевой","Подмена IP","[[ngfw|Фильтрация]]"],["2 Канальный","ARP-spoofing","Port security, DAI"],["1 Физический","Подключение к кабелю","[[physical|Физзащита]]"]]));
+page("segmentation","networks","Сегментация и DMZ","Сеть делят на зоны, чтобы взлом не расползался.",
+ul(["DMZ: серверы, доступные из интернета","Отдельные VLAN для офиса, гостей, серверов, камер","Микросегментация между отдельными сервисами"])+"<p>Правила между зонами задаёт [[ngfw|NGFW]].</p>");
+page("protocols","networks","Безопасные протоколы","Чем заменить открытые.",
+tb(["Небезопасно","Безопасно"],[["HTTP","HTTPS (TLS 1.3)"],["Telnet","SSH"],["FTP","SFTP"],["SNMP v1/v2","SNMP v3"],["WEP, WPA","WPA3"]]));
+page("zerotrust","networks","Zero Trust","Не доверять никому по умолчанию, даже внутри сети.",
+ul(["Проверять каждый запрос","Давать минимальные права","Считать, что нарушитель уже внутри"])+"<p>Опирается на [[mfa|MFA]], [[segmentation|сегментацию]] и [[siem|мониторинг]].</p>");
+
+// Угрозы
+page("phishing","threats","Фишинг и социальная инженерия","Обман человека ради пароля, денег или запуска файла.",
+h("Признаки")+ul(["Срочность и давление","Похожий, но чужой адрес","Просьба назвать код или перевести деньги","Неожиданное вложение"])+"<p>Защита: проверять по другому каналу, включить [[mfa|MFA]].</p>");
+page("malware","threats","Вредоносное ПО","Основные семейства.",
+tb(["Вид","Особенность"],[["Вирус","Заражает файлы"],["Червь","Сам расходится по сети"],["Троян","Маскируется под полезное"],["Стилер","Крадёт пароли и сессии"],["Руткит","Скрывает присутствие"]])+"<p>См. [[ransomware|шифровальщики]] и [[edr|EDR]].</p>");
+page("ransomware","threats","Программы-вымогатели","Шифруют данные и угрожают публикацией.",
+h("Защита")+ul(["Неизменяемые [[backup|копии]]","Своевременные обновления","[[mfa|MFA]] на удалённом доступе","[[segmentation|Сегментация]]"])+"<p>Выкуп не гарантирует восстановления.</p>");
+page("ddos","threats","DDoS","Отказ в обслуживании из множества источников.",
+ul(["Объёмные: забивают канал","Протокольные: исчерпывают ресурсы оборудования","Прикладные: имитируют обычные запросы"])+"<p>Защита: [[antiddos|Anti-DDoS]], CDN, план действий с провайдером.</p>");
+page("owasp","threats","OWASP Top 10:2025","Главные риски веб-приложений.",
+tb(["Код","Риск"],[["A01","Нарушение контроля доступа"],["A02","Ошибки конфигурации"],["A03","Сбои в цепочке поставок ПО"],["A04","Криптографические ошибки"],["A05","Инъекции"],["A06","Небезопасный дизайн"],["A07","Ошибки аутентификации"],["A08","Нарушение целостности ПО и данных"],["A09","Недостатки логирования и оповещения"],["A10","Неправильная обработка исключений"]])+"<p><a href='https://owasp.org/Top10/2025/0x00_2025-Introduction/'>Официальное описание на owasp.org</a></p>");
+
+// Криптография
+page("encryption","crypto","Шифрование","Симметричное и асимметричное.",
+tb(["Вид","Ключи","Примеры"],[["Симметричное","Один общий","AES, ChaCha20, «Кузнечик»"],["Асимметричное","Открытый и закрытый","RSA, эллиптические кривые"]])+"<p>TLS сочетает оба: асимметричные методы согласуют ключ, симметричные шифруют поток.</p>");
+page("hashing","crypto","Хеширование","Отпечаток данных фиксированной длины.",
+ul(["Для целостности: SHA-256, SHA-3, «Стрибог»","Для паролей: Argon2, scrypt, bcrypt с солью","MD5 и SHA-1 для защиты не годятся"]));
+page("signature","crypto","Электронная подпись","Подтверждает автора и неизменность документа.",
+"<p>Подписывают закрытым ключом, проверяют открытым. В России регулируется 63-ФЗ: простая, усиленная неквалифицированная и квалифицированная подпись. Носитель — [[tokens|токен]].</p>");
+page("pki","crypto","PKI и сертификаты","Как убедиться, чей это открытый ключ.",
+ul(["Удостоверяющий центр выпускает сертификаты","Цепочка доверия ведёт к корневому","Отзыв: CRL и OCSP","Ключи УЦ хранят в [[hsm|HSM]]"]));
+page("gost","crypto","Российские алгоритмы ГОСТ","Национальные криптостандарты.",
+tb(["Стандарт","Назначение"],[["ГОСТ Р 34.12-2015","Шифры «Кузнечик» и «Магма»"],["ГОСТ Р 34.11-2012","Хеш «Стрибог»"],["ГОСТ Р 34.10-2012","Электронная подпись"]]));
+
+// Законы
+page("pdn","law","152-ФЗ: персональные данные","Основной закон о персональных данных.",
+ul(["Нужно законное основание обработки","Сбор и хранение данных россиян — с использованием баз в РФ","Об утечке уведомляют Роскомнадзор: за 24 часа первично, за 72 часа результаты расследования","С 30 мая 2025 действуют повышенные штрафы, включая оборотные за повторные утечки"])+"<p>Технические меры: приказ ФСТЭК № 21. См. [[fstec|приказы ФСТЭК]].</p>");
+page("kii","law","187-ФЗ: КИИ","Критическая информационная инфраструктура.",
+ul(["Организации категорируют свои объекты","О компьютерных инцидентах сообщают в ГосСОПКА","Идёт переход на российское ПО и доверенные программно-аппаратные комплексы"])+"<p>Связано: [[incident|реагирование]].</p>");
+page("fstec","law","Приказы ФСТЭК","Требования к защите информации.",
+tb(["Приказ","Область"],[["№ 117","Государственные и ряд иных систем; действует с 1 марта 2026 вместо № 17"],["№ 21","Персональные данные"],["№ 239","Значимые объекты КИИ"],["№ 31","Промышленные системы управления"]]));
+page("iso","law","Международные стандарты","Распространённые ориентиры.",
+tb(["Документ","О чём"],[["ISO/IEC 27001","Система управления ИБ, сертификация"],["ISO/IEC 27002","Набор мер защиты"],["NIST CSF 2.0","Управление, идентификация, защита, обнаружение, реагирование, восстановление"],["PCI DSS","Данные платёжных карт"]]));
+page("crime","law","Ответственность по УК РФ","Что считается компьютерным преступлением.",
+ul(["Ст. 272: неправомерный доступ","Ст. 272.1: незаконный оборот персональных данных","Ст. 273: вредоносные программы","Ст. 274: нарушение правил эксплуатации","Ст. 274.1: воздействие на КИИ"]));
+
+// Инциденты, профессия
+page("incident","response","План реагирования","Шесть этапов по классической схеме SANS.",
+tb(["Этап","Действия"],[["1. Подготовка","Роли, контакты, инструменты"],["2. Обнаружение","Подтвердить по данным [[siem|SIEM]] и [[edr|EDR]]"],["3. Сдерживание","Изолировать узлы, отозвать доступы"],["4. Устранение","Убрать причину"],["5. Восстановление","Вернуть из [[backup|копий]], наблюдать"],["6. Выводы","Разбор без поиска виноватых"]]));
+page("hacked","response","Если взломали вас","Первые шаги для обычного человека.",
+ul(["С чистого устройства сменить пароль почты, затем остальные","Завершить чужие сессии, включить [[mfa|MFA]]","Если затронуты деньги, сразу позвонить в банк по номеру с карты","Сохранить доказательства: письма, скриншоты","Подать заявление в полицию"]));
+page("roles","career","Роли в ИБ","Кто чем занимается.",
+tb(["Роль","Задачи"],[["Аналитик SOC","Разбирает события"],["Пентестер","Проверяет защиту по договору"],["AppSec-инженер","Безопасность кода"],["Инженер СЗИ","Внедряет [[ngfw|оборудование]] и ПО"],["Специалист по соответствию","[[law|Законы]] и проверки"],["CISO","Руководит направлением"]]));
+page("learn","career","С чего начать","Порядок обучения.",
+ul(["Сети: [[osi|OSI]], TCP/IP, [[protocols|протоколы]]","Администрирование Linux и Windows","Основы [[encryption|криптографии]] и Python","Практика на учебных стендах и CTF","Сертификаты: Security+, CISSP, CEH"]));
+
+// Дополнения к статьям: "## " подзаголовок, "- " пункт списка, остальное — абзац
+const MORE={
+cia:`## Что ещё добавляют к триаде
+- Подлинность: данные действительно от того, кто назван автором
+- Неотказуемость: автор не может отрицать своё действие
+- Подотчётность: каждое действие связано с конкретным человеком
+## Примеры нарушений
+- Конфиденциальность: утечка базы клиентов
+- Целостность: подмена реквизитов в счёте
+- Доступность: сайт не открывается из-за атаки или поломки
+## Как расставить приоритеты
+Для медицинских данных особенно важна конфиденциальность, для банковских переводов — целостность, для управления производством — доступность. Приоритет определяют по тому, какой ущерб будет больнее.`,
+risk:`## Основные понятия
+- Актив: то, что имеет ценность
+- Угроза: возможная причина ущерба
+- Уязвимость: слабое место, которым угроза может воспользоваться
+- Остаточный риск: то, что остаётся после мер защиты
+## Простая оценка
+Вероятность и ущерб оценивают по шкале от 1 до 5 и перемножают. Например, фишинг: вероятность 4, ущерб 4, итого 16. Пожар в серверной: вероятность 1, ущерб 5, итого 5.
+## Реестр рисков
+- Описание риска и актив
+- Оценка и владелец риска
+- Выбранные меры и срок
+- Дата следующего пересмотра`,
+access:`## Принципы
+- Минимальные привилегии
+- Разделение обязанностей: один создаёт платёж, другой подтверждает
+- Запрет по умолчанию
+- Регулярный пересмотр прав
+## Частые ошибки
+- Общая учётная запись на весь отдел
+- Не отключён доступ уволенного сотрудника
+- Все работают под администратором
+## Что проверить
+Есть ли владелец у каждой учётной записи, когда она последний раз использовалась и зачем ей такие права. Помогают [[pam|IAM и PAM]].`,
+mfa:`## Способы по надёжности
+- Ключи FIDO2 и passkey: самый надёжный вариант
+- Приложение с одноразовыми кодами (TOTP)
+- Push-уведомления с вводом числа
+- SMS: лучше, чем ничего
+## Атаки на MFA
+- Усталость от уведомлений: шлют запросы, пока человек не нажмёт «да»
+- Перехват кода на поддельном сайте
+- Перевыпуск SIM-карты
+- Кража файла сессии уже после входа
+## Советы
+Сохраните резервные коды отдельно от телефона. Заведите запасной ключ. В первую очередь защитите почту: через неё восстанавливают остальные пароли.`,
+ngfw:`## Возможности NGFW
+- Распознавание приложений независимо от порта
+- Правила для пользователей и групп, а не только для IP
+- Встроенный [[ids|IPS]] и антивирусная проверка
+- Расшифровка TLS для проверки содержимого (с учётом закона и приватности)
+- Фильтрация сайтов по категориям
+## Как выбирать
+- Производительность при всех включённых проверках, а не паспортная
+- Отказоустойчивая пара
+- Удобство управления и журналы
+- Сертификат ФСТЭК, если этого требуют нормы
+## Правила настройки
+Запрещено всё, что явно не разрешено. У каждого правила есть описание и владелец. Интерфейс управления не должен смотреть в интернет.`,
+ids:`## Сигнатуры и аномалии
+Сигнатурный метод точно находит известные атаки, но пропускает новые. Поиск аномалий замечает необычное, но чаще ошибается.
+## Где ставить
+- IPS в разрыв канала: может блокировать, но сбой влияет на связь
+- IDS на копии трафика (SPAN или TAP): не мешает работе
+## Ошибки срабатывания
+Ложное срабатывание — тревога без атаки, пропуск — атака без тревоги. Правила настраивают под свою сеть и регулярно обновляют.
+## Смежный класс
+NTA или NDR анализирует весь трафик и помогает увидеть перемещение нарушителя внутри сети.`,
+waf:`## Что умеет
+- Блокировать [[owasp|инъекции]] и межсайтовый скриптинг
+- Ограничивать частоту запросов
+- Отсеивать ботов
+- Временно закрывать уязвимость, пока готовится исправление
+## Режимы
+- Негативная модель: запрещены известные атаки
+- Позитивная модель: разрешены только ожидаемые запросы
+- Режим наблюдения: для настройки перед блокировкой
+## Ограничения
+WAF плохо видит ошибки бизнес-логики, например доступ к чужому заказу по номеру. Это исправляют в коде.`,
+antiddos:`## Методы фильтрации
+- Ограничение скорости
+- SYN cookies против SYN-flood
+- Проверка, что клиент — настоящий браузер
+- Anycast: нагрузка распределяется по многим площадкам
+- Чёрная дыра (blackhole): крайняя мера, отключает атакуемый адрес целиком
+## Подготовка заранее
+Знать нормальный объём трафика, скрыть настоящий IP сервера, договориться с провайдером и записать контакты.`,
+hsm:`## Формы
+- Сетевое устройство в стойке
+- Плата расширения в сервере
+- Облачный HSM
+## Функции
+- Генерация случайных ключей
+- Подпись и расшифровка внутри устройства
+- Разделение прав: для важных операций нужны несколько администраторов
+- Журнал действий
+## Стандарты и применение
+Для оценки модулей используют FIPS 140-3, в России — требования ФСБ к СКЗИ. Применяют в платежах, выпуске сертификатов и подписи обновлений программ.`,
+tokens:`## Чем отличаются
+- Пассивный носитель просто хранит ключ в защищённой памяти
+- Активный токен сам вычисляет подпись, ключ не извлекается
+- Смарт-карта требует считывателя или NFC
+## Безопасное использование
+- Сменить заводской PIN
+- Не оставлять токен в компьютере
+- Сразу отзывать сертификат при потере
+- Держать запасной способ входа`,
+diode:`## Как работает
+Часто это оптическая пара: с одной стороны только передатчик, с другой только приёмник. Физически ответить невозможно.
+## Где применяют
+- Передача показаний с производства в офисную сеть
+- Отправка журналов в защищённое хранилище
+- Загрузка обновлений в закрытый контур
+## Сложности
+Обычный TCP требует ответов, поэтому нужны прокси-серверы по обе стороны и контроль потерь данных.`,
+vpngw:`## Выбор протокола
+- IPsec: стандарт для связи площадок
+- TLS VPN: проходит через большинство сетей
+- WireGuard: простой и быстрый
+## Требования к удалённому доступу
+- Обязательная [[mfa|MFA]]
+- Проверка состояния устройства
+- Доступ только к нужным ресурсам
+- Быстрое обновление шлюза: он виден из интернета
+## ZTNA
+Вместо входа во всю сеть пользователь получает доступ к конкретному приложению. См. [[zerotrust|Zero Trust]].`,
+physical:`## Рубежи защиты
+- Периметр: забор, освещение, охрана
+- Здание: пропускной режим, журнал посетителей
+- Помещение: отдельный доступ в серверную
+- Стойка и устройство: замки, пломбы
+## Климат и аварии
+- Датчики температуры, влажности и протечки
+- Кондиционирование с резервом
+- Раннее обнаружение дыма
+## Привычки сотрудников
+Не пропускать посторонних «вместе с собой», блокировать экран, не оставлять документы и флешки на столе.`,
+power:`## Типы ИБП
+- Резервный: для домашней техники
+- Линейно-интерактивный: выравнивает напряжение
+- С двойным преобразованием: для серверов
+## Уровни RAID
+- RAID 1: зеркало двух дисков
+- RAID 5: переживает отказ одного диска
+- RAID 6: переживает отказ двух
+- RAID 10: зеркала, объединённые для скорости
+## Резерв площадки
+Горячий резерв готов сразу, тёплый требует запуска, холодный — это помещение без настроенной техники.`,
+edr:`## Что собирает EDR
+- Запуск процессов и их связи
+- Изменения файлов и реестра
+- Сетевые соединения
+- Входы пользователей
+## Действия при угрозе
+Остановить процесс, поместить файл в карантин, отрезать узел от сети, собрать данные для расследования.
+## Внедрение
+Покрыть все узлы, включая серверы; запретить отключать агент; разбирать тревоги. EDR без аналитика приносит мало пользы — бывают услуги MDR.`,
+siem:`## Источники событий
+- Операционные системы и домен
+- [[ngfw|Межсетевые экраны]] и VPN
+- [[edr|EDR]], почта, облака
+- Прикладные системы
+## Пример корреляции
+Много неудачных входов, затем успешный и сразу скачивание большого объёма данных. По отдельности события обычны, вместе это тревога.
+## Что важно
+Синхронное время на всех устройствах, срок хранения логов, защита их от удаления и постепенное подключение источников.`,
+dlp:`## Как распознаёт данные
+- Ключевые слова и шаблоны (паспорт, карта)
+- Цифровые отпечатки документов
+- Метки конфиденциальности
+- Распознавание текста на изображениях
+## Режимы
+Мониторинг или блокировка. Начинают с мониторинга, чтобы не остановить работу.
+## Организационная часть
+Определить, что является секретом, оформить режим коммерческой тайны, ознакомить сотрудников под подпись.`,
+pam:`## Жизненный цикл учётной записи
+- Создание при приёме на работу
+- Изменение прав при переводе
+- Отключение в день увольнения
+## Возможности PAM
+- Пароли администраторов скрыты и меняются автоматически
+- Временный доступ по заявке
+- Видеозапись административных сессий
+## Служебные учётные записи
+Их часто забывают. Нужны владелец, длинный секрет и запрет интерактивного входа.`,
+scanner:`## Виды проверки
+- Без учётной записи: вид снаружи
+- С учётной записью: точнее, видны версии программ
+- SAST: анализ исходного кода
+- DAST: проверка работающего приложения
+- SCA: уязвимости в сторонних библиотеках
+## Приоритеты исправления
+Смотрят не только на CVSS: важно, эксплуатируется ли уязвимость на практике и доступна ли система из интернета.
+## Цикл
+Инвентаризация, сканирование, оценка, исправление, повторная проверка.`,
+backup:`## Типы копий
+- Полная: всё целиком, долго
+- Инкрементная: изменения после последней копии
+- Дифференциальная: изменения после последней полной
+## Что защищать
+Базы данных, документы, настройки оборудования, ключи шифрования копий.
+## Пример
+RPO 4 часа означает копии не реже раза в 4 часа. RTO 2 часа означает, что сервис должен вернуться за 2 часа. Синхронизация с облаком — не копия: удаление тоже синхронизируется, если нет версий.`,
+osi:`## Все уровни
+- 7 Приложения: HTTP, DNS, почта
+- 6 Представления: форматы и кодирование
+- 5 Сеансовый: управление диалогом
+- 4 Транспортный: TCP, UDP
+- 3 Сетевой: IP, маршрутизация
+- 2 Канальный: Ethernet, Wi-Fi, MAC-адреса
+- 1 Физический: кабель, радиосигнал
+## Зачем это знать
+Модель помогает понять, где искать неисправность и какое средство защиты что видит. Обычный коммутатор работает на 2 уровне, маршрутизатор на 3, WAF на 7.`,
+segmentation:`## Пример зон небольшой компании
+- Интернет
+- DMZ: сайт и почтовый шлюз
+- Офис: компьютеры сотрудников
+- Серверы и базы данных
+- Гости: только выход в интернет
+- Управление: доступ лишь администраторам
+## Средства
+VLAN, списки доступа, межсетевые экраны, 802.1X для проверки устройств при подключении.
+## Проверка
+Попробуйте из гостевой сети открыть внутренний ресурс: он должен быть недоступен.`,
+protocols:`## Порты для ориентира
+- 22: SSH и SFTP
+- 25, 587: почта
+- 53: DNS
+- 80 и 443: HTTP и HTTPS
+- 3389: RDP, не выставлять в интернет напрямую
+## Защита почты
+SPF перечисляет серверы отправителя, DKIM подписывает письмо, DMARC задаёт, что делать при провале проверки.
+## Wi-Fi дома
+WPA3 или WPA2, длинный пароль, отключённый WPS, обновлённая прошивка роутера.`,
+zerotrust:`## Компоненты
+- Каталог пользователей и сильная аутентификация
+- Учёт и проверка устройств
+- Точка принятия решений о доступе
+- Постоянный сбор телеметрии
+## Этапы внедрения
+Инвентаризация, затем MFA, затем минимальные права, затем микросегментация. Это подход на годы, а не коробочный продукт.`,
+phishing:`## Разновидности
+- Целевой фишинг: письмо под конкретного человека
+- Вишинг: звонок «из банка» или «службы поддержки»
+- Смишинг: SMS и сообщения в мессенджерах
+- Квишинг: ссылка в QR-коде
+- Поддельные письма от руководителя с просьбой оплатить
+- Дипфейки голоса и видео
+## Что делать, если попались
+Сменить пароль, завершить сессии, сообщить в службу ИБ или банк. Подробнее: [[hacked|если взломали]].`,
+malware:`## Пути заражения
+- Вложения и ссылки
+- Пиратские программы и «кряки»
+- Уязвимости без обновлений
+- Флешки
+- Поддельные расширения и приложения
+## Признаки
+Тормоза, неизвестные процессы, отключённая защита, чужие входы, всплывающие окна.
+## Действия
+Отключить от сети, не вводить пароли, проверить защитным средством, при сомнении переустановить систему из чистого источника.`,
+ransomware:`## Как развивается атака
+- Проникновение через фишинг или удалённый доступ
+- Закрепление и повышение прав
+- Разведка и поиск резервных копий
+- Кража данных
+- Одновременное шифрование
+## Если уже случилось
+Изолировать узлы, не удалять следы, привлечь специалистов, восстановить из чистых копий, уведомить кого требует закон. См. [[incident|план реагирования]].`,
+ddos:`## Примеры по типам
+- UDP-flood и усиление через DNS или NTP
+- SYN-flood
+- HTTP-flood и медленные запросы
+## Признаки
+Резкий рост трафика, однотипные запросы, таймауты при исправных серверах.
+## Не путать
+Наплыв настоящих посетителей после рекламы выглядит похоже, поэтому полезно знать обычный профиль нагрузки.`,
+owasp:`## Как защищаться
+- Проверять права на сервере при каждом запросе
+- Отключать лишние функции и заводские пароли
+- Вести список зависимостей и проверять их
+- Использовать параметризованные запросы к базе
+- Продумывать угрозы на этапе проектирования
+- Ограничивать попытки входа, включать MFA
+- Писать журналы и настраивать оповещения
+- При ошибке закрывать доступ, а не открывать
+## Для кого список
+Для разработчиков и проверяющих. Это ориентир, а не полный стандарт; подробные требования есть в OWASP ASVS.`,
+encryption:`## Где шифруют
+- При передаче: HTTPS, VPN
+- При хранении: диски, базы, копии
+- Сквозное: ключи только у собеседников
+## Важно
+- Не изобретать собственные алгоритмы
+- Использовать режимы с проверкой целостности, например AES-GCM
+- Защищать ключи и менять их по регламенту
+## Постквантовые алгоритмы
+В 2024 году NIST утвердил первые стандарты: ML-KEM, ML-DSA и SLH-DSA.`,
+hashing:`## Свойства
+- Одинаковый вход даёт одинаковый результат
+- Восстановить исходные данные практически нельзя
+- Трудно подобрать два входа с одним хешем
+- Малое изменение полностью меняет результат
+## Хранение паролей
+Сервер хранит не пароль, а его медленный хеш с уникальной солью.
+## HMAC
+Хеш с секретным ключом: подтверждает, что сообщение не изменено и отправлено владельцем ключа.`,
+signature:`## Как устроено
+Вычисляется хеш документа, затем он подписывается закрытым ключом. Получатель проверяет подпись и сертификат.
+## Виды по 63-ФЗ
+- Простая: коды и пароли
+- Неквалифицированная: криптографическая, применяется по соглашению сторон
+- Квалифицированная: сертификат аккредитованного УЦ, приравнивается к собственноручной
+## Осторожно
+Не передавайте токен и PIN другим: подписанное ими считается вашим.`,
+pki:`## Что в сертификате
+- Имя владельца или домен
+- Открытый ключ
+- Срок действия
+- Издатель и его подпись
+- Допустимое использование
+## Проблемы
+- Просроченный сертификат останавливает сервис
+- Утечка ключа требует отзыва
+- Самоподписанный сертификат не подтверждает владельца
+## Практика
+Вести учёт сертификатов и автоматизировать продление, например по протоколу ACME.`,
+gost:`## Параметры
+- «Кузнечик»: блок 128 бит, ключ 256 бит
+- «Магма»: блок 64 бита, ключ 256 бит
+- «Стрибог»: хеш 256 или 512 бит
+- Подпись: на эллиптических кривых
+## Где обязательны
+Там, где закон требует сертифицированных средств криптозащиты (СКЗИ). Сертификацию СКЗИ ведёт ФСБ России.`,
+pdn:`## Что считается персональными данными
+Любая информация, относящаяся к определённому или определяемому человеку. Есть особые категории (например, здоровье) и биометрия.
+## Обязанности оператора
+- Уведомить Роскомнадзор о начале обработки, если нет исключения
+- Опубликовать политику обработки
+- Получать согласие там, где оно нужно
+- Назначить ответственного
+- Удалять данные после достижения цели
+## Права человека
+Узнать, что о нём хранят, требовать исправления или удаления, отозвать согласие.`,
+kii:`## Кто субъект
+Организации, которым принадлежат системы и сети в значимых сферах: здравоохранение, связь, транспорт, энергетика, банки, промышленность, наука и другие.
+## Категорирование
+Значимым объектам присваивают категорию от первой (высшей) до третьей.
+## Обязанности
+- Создать систему безопасности объекта
+- Выполнять приказ № 239
+- Иметь план реагирования
+- Взаимодействовать с ГосСОПКА
+## Ответственность
+См. [[crime|статью 274.1 УК РФ]].`,
+fstec:`## Что ещё делает ФСТЭК
+- Сертифицирует средства защиты
+- Лицензирует деятельность по защите информации
+- Ведёт банк данных угроз (БДУ)
+## Классы и уровни
+Для государственных систем определяют класс защищённости (К1 — самый высокий), для персональных данных — уровень защищённости от 1 до 4.
+## Типичный порядок
+Классификация, модель угроз, проект системы защиты, внедрение, аттестация или оценка, поддержка.`,
+iso:`## Как внедряют ISO 27001
+- Определить границы системы управления
+- Оценить риски
+- Выбрать меры из приложения A
+- Обучить людей и собирать свидетельства
+- Внутренний аудит и сертификация
+## Ещё полезные ориентиры
+- CIS Controls: короткий список приоритетных мер
+- MITRE ATT&CK: база техник нарушителей
+- ГОСТ Р 57580: защита информации в финансовых организациях`,
+crime:`## Что важно понимать
+Даже «посмотреть из интереса» чужую систему без разрешения может быть преступлением. Учиться нужно на своих стендах и специальных площадках.
+## Законная проверка
+- Письменный договор или программа bug bounty
+- Чёткий список целей и сроков
+- Не выходить за согласованные рамки
+- Бережно обращаться с найденными данными
+## Точные составы
+Наказания и признаки меняются, поэтому смотрите действующую редакцию УК РФ.`,
+incident:`## Подготовить заранее
+- Список контактов и замен
+- Критичные системы и их владельцы
+- Инструкции для типовых случаев
+- Канал связи на случай, если почта недоступна
+## Что записывать
+Время событий, кто что сделал, какие данные затронуты.
+## Сохранение доказательств
+Снимать образы дисков и памяти, не переустанавливать узел до сбора данных.
+## Учения
+Разбирать сценарии за столом хотя бы раз в год.`,
+hacked:`## Взломали мессенджер
+Напишите в поддержку, завершите сеансы, включите облачный пароль, предупредите контакты о возможных просьбах денег.
+## Украли телефон
+Заблокируйте SIM и карты, удалённо заблокируйте устройство, смените пароль почты.
+## Утекли паспортные данные
+Проверьте кредитную историю и установите самозапрет на кредиты через Госуслуги.
+## Чего не делать
+Не платить «помощникам по возврату денег»: это часто повторное мошенничество.`,
+roles:`## Команды
+- Blue team: защита и мониторинг
+- Red team: имитация нарушителя по договорённости
+- Purple team: совместная работа обеих
+## Ещё роли
+- Криминалист: расследует инциденты
+- Threat intelligence: изучает нарушителей
+- Архитектор: проектирует защиту
+- DevSecOps: встраивает проверки в разработку
+## Нужные качества
+Внимательность, умение объяснять простым языком и привычка учиться.`,
+learn:`## План на год
+- Месяцы 1–3: сети и Linux
+- Месяцы 4–6: Python, веб, базовые атаки и защита
+- Месяцы 7–9: выбрать направление, собрать домашний стенд
+- Месяцы 10–12: CTF, портфолио, стажировка
+## Где практиковаться
+PortSwigger Web Security Academy, Hack The Box, TryHackMe, Root-Me, Standoff 365.
+## Совет
+Ведите записи о решённых задачах: это и память, и портфолио.`
+};
+const fmt=t=>{let o="",l=0;for(const s of t.split("\n")){const i=s.startsWith("- ");if(l&&!i){o+="</ul>";l=0}if(i){if(!l){o+="<ul>";l=1}o+="<li>"+s.slice(2)+"</li>"}else o+=s.startsWith("## ")?h(s.slice(3)):"<p>"+s+"</p>"}return o+(l?"</ul>":"")};
+for(const k in MORE)P[k].body+=fmt(MORE[k]);
+
+// Синонимы для поиска
+const ALIAS={ngfw:"файрвол фаервол firewall брандмауэр межсетевой экран",ids:"ips обнаружение вторжений",antiddos:"антиддос",ddos:"ддос",edr:"антивирус xdr",siem:"soc soar логи",dlp:"утечки",pam:"iam",backup:"бэкап бекап копии",mfa:"2fa двухфакторная",phishing:"фишинг социальная инженерия",ransomware:"шифровальщик вымогатель",malware:"вирус троян",vpngw:"впн vpn",tokens:"рутокен yubikey",encryption:"криптография",signature:"эцп",pdn:"пдн персональные данные",kii:"кии",hacked:"взлом взломали",power:"ибп raid"};
+
+// Курс: вопрос записан как [вопрос, верный ответ, неверный, неверный]
+const T=[
+{t:"Основы безопасности",a:["cia","risk"],x:"Безопасность защищает три свойства информации: конфиденциальность, целостность и доступность. Защитить всё одинаково нельзя, поэтому оценивают риски: вероятность и ущерб. Сначала закрывают самые большие.",q:[
+["Что входит в триаду КЦД?","Конфиденциальность, целостность, доступность","Контроль, цензура, диагностика","Копии, шифрование, пароли"],
+["Счёт незаметно подменили. Что нарушено?","Целостность","Доступность","Только конфиденциальность"],
+["Сайт лежит из-за атаки. Что нарушено?","Доступность","Целостность","Подлинность"],
+["Из чего складывается оценка риска?","Из вероятности и ущерба","Из цены антивируса","Из числа сотрудников"],
+["Что такое уязвимость?","Слабое место, которым может воспользоваться угроза","Любая атака","Средство защиты"]]},
+{t:"Доступ и пароли",a:["access","mfa","tokens"],x:"Сначала пользователь называет себя (идентификация), затем доказывает это (аутентификация), после чего получает права (авторизация). Прав должно быть минимально достаточно. Второй фактор спасает, когда пароль украден.",q:[
+["Что такое аутентификация?","Проверка, что вы тот, кем назвались","Выдача прав","Запись действий в журнал"],
+["Главный принцип выдачи прав?","Минимально необходимые","Все права сразу","Одинаковые для всех"],
+["Что надёжнее в качестве второго фактора?","Ключ FIDO2","Код из SMS","Секретный вопрос"],
+["Что такое RBAC?","Права по ролям","Резервное копирование","Шифрование дисков"],
+["Пришло много запросов на вход, которых вы не делали. Что делать?","Отклонить и сменить пароль","Подтвердить один, чтобы прекратились","Ничего не делать"]]},
+{t:"Сети и их защита",a:["osi","segmentation","protocols","zerotrust"],x:"Сеть делят на сегменты, чтобы взлом одной части не открывал остальные. Доступные из интернета серверы выносят в DMZ. Открытые протоколы заменяют защищёнными.",q:[
+["Для чего нужна DMZ?","Для серверов, доступных из интернета","Для хранения копий","Для личных устройств директора"],
+["Чем заменить Telnet?","SSH","FTP","HTTP"],
+["На каком уровне OSI работает IP?","Сетевом","Физическом","Прикладном"],
+["Идея Zero Trust?","Проверять каждый запрос, даже изнутри","Доверять всем в офисе","Отключить интернет"],
+["Где не место RDP?","Открытым напрямую в интернет","Внутри VPN","В защищённом сегменте"]]},
+{t:"Оборудование",a:["ngfw","ids","hsm","diode","physical"],x:"Межсетевой экран фильтрует трафик, IDS замечает атаки, IPS их блокирует, HSM хранит ключи, диод данных пропускает информацию только в одну сторону. Физическая защита не менее важна.",q:[
+["Чем IPS отличается от IDS?","IPS может блокировать","IPS только пишет отчёты","Ничем"],
+["Что хранит ключи и не выпускает их наружу?","HSM","Коммутатор","ИБП"],
+["Что даёт диод данных?","Передачу только в одну сторону","Ускорение сети","Шифрование почты"],
+["Что защищает веб-приложения на уровне HTTP?","WAF","RAID","СКУД"],
+["Зачем серверной ИБП?","Чтобы пережить сбой питания","Чтобы ловить вирусы","Чтобы фильтровать трафик"]]},
+{t:"Угрозы",a:["phishing","malware","ransomware","ddos"],x:"Чаще всего атака начинается с человека: письма или звонка с давлением и срочностью. Вредоносное ПО бывает разным, самое разрушительное для бизнеса — вымогатели. DDoS бьёт по доступности.",q:[
+["Типичный признак фишинга?","Срочность и давление","Письмо без картинок","Подпись в конце"],
+["Что делает червь?","Сам распространяется по сети","Только показывает рекламу","Чинит файлы"],
+["Лучшая страховка от шифровальщика?","Неизменяемая резервная копия","Оплата выкупа","Яркие обои"],
+["Что такое DDoS?","Перегрузка сервиса из множества источников","Кража ноутбука","Подбор PIN"],
+["Что делает стилер?","Крадёт пароли и сессии","Охлаждает сервер","Делает копии"]]},
+{t:"Криптография",a:["encryption","hashing","signature","pki"],x:"Симметричное шифрование использует один ключ, асимметричное — пару. Хеш нужен для проверки целостности и хранения паролей. Подпись подтверждает автора, а сертификат связывает открытый ключ с владельцем.",q:[
+["Сколько общих ключей в симметричном шифровании?","Один","Два разных","Ни одного"],
+["Как хранить пароли?","Медленным хешем с солью","Открытым текстом","В таблице Excel"],
+["Каким ключом создают подпись?","Закрытым","Открытым","Любым чужим"],
+["Что подтверждает сертификат?","Кому принадлежит открытый ключ","Что сайт всегда безопасен","Скорость сети"],
+["Какой алгоритм не годится для защиты?","MD5","SHA-256","AES"]]},
+{t:"Законы",a:["pdn","kii","fstec","crime"],x:"152-ФЗ регулирует персональные данные, 187-ФЗ — критическую инфраструктуру, 63-ФЗ — электронную подпись. Требования к защите устанавливают приказы ФСТЭК. Проверять чужие системы можно только с разрешения.",q:[
+["Какой закон о персональных данных?","152-ФЗ","187-ФЗ","63-ФЗ"],
+["О чём 187-ФЗ?","О критической информационной инфраструктуре","Об электронной подписи","О рекламе"],
+["Какой приказ ФСТЭК заменил № 17?","№ 117","№ 21","№ 31"],
+["Можно ли сканировать чужой сервер без разрешения?","Нет","Да, если из интереса","Да, ночью"],
+["Кому сообщают об утечке персональных данных?","Роскомнадзору","Только соседям","Никому"]]},
+{t:"Реагирование на инциденты",a:["incident","backup","siem","hacked"],x:"План готовят заранее. Порядок: подготовка, обнаружение, сдерживание, устранение, восстановление, выводы. Копии делают по правилу 3-2-1 и проверяют восстановлением.",q:[
+["Что делать после обнаружения инцидента?","Сдерживать: изолировать и отозвать доступы","Сразу всё удалить","Ждать неделю"],
+["Что означает 3-2-1?","Три копии, два носителя, одна в другом месте","Три пароля, два логина, один сервер","Три дня, два часа, одна минута"],
+["Что показывает RPO?","Сколько данных можно потерять","Скорость процессора","Число атак"],
+["Что собирает SIEM?","События и логи","Деньги","Только фотографии"],
+["Зачем разбор после инцидента?","Чтобы не повторилось","Чтобы найти, кого наказать","Чтобы скрыть факт"]]}];
+const FINAL=[
+["Какое свойство защищает шифрование прежде всего?","Конфиденциальность","Доступность","Скорость"],
+["Что такое остаточный риск?","Риск после мер защиты","Риск прошлого года","Нулевой риск"],
+["Что такое авторизация?","Определение, что разрешено","Ввод логина","Шифрование"],
+["Что делать с доступом уволенного?","Отключить в день увольнения","Оставить на месяц","Передать коллеге"],
+["Зачем нужны VLAN?","Разделять сеть на части","Ускорять диск","Хранить ключи"],
+["Безопасная замена HTTP?","HTTPS","FTP","Telnet"],
+["Что такое NGFW?","Экран, различающий приложения и пользователей","Антивирус для телефона","Вид кабеля"],
+["Что переживает RAID 6?","Отказ двух дисков","Пожар","Удаление файла"],
+["Что такое квишинг?","Фишинг через QR-код","Атака на кабель","Вид шифра"],
+["Пришла просьба от «директора» срочно перевести деньги. Действие?","Проверить по другому каналу","Перевести сразу","Ответить на то же письмо и перевести"],
+["Что такое HMAC?","Хеш с секретным ключом","Вид модема","Открытый ключ"],
+["Что используют в TLS?","И асимметричные, и симметричные методы","Только хеши","Только пароли"],
+["Какая подпись приравнивается к собственноручной?","Квалифицированная","Любая картинка подписи","Подпись в мессенджере"],
+["Высший класс защищённости государственной системы?","К1","К3","К0"],
+["Надо ли проверять резервные копии?","Да, регулярно восстанавливать","Нет","Только после аварии"],
+["Что сделать перед переустановкой взломанного узла?","Сохранить доказательства","Стереть журналы","Выключить мониторинг"]];
+
+const EXTRA=[
+[["Что такое актив?","То, что имеет ценность и требует защиты","Антивирусная программа","Отчёт о взломе"],
+["Что такое угроза?","Возможная причина ущерба","Настройка сервера","Резервная копия"],
+["Что такое остаточный риск?","То, что остаётся после мер защиты","Риск, которого нет","Только риск пожара"],
+["Купили страховку от инцидента. Что сделали с риском?","Передали","Устранили полностью","Проигнорировали"],
+["Что такое неотказуемость?","Автор не может отрицать своё действие","Сервис не отключается","Пароль нельзя сменить"],
+["Что важнее всего для управления производством?","Обычно доступность","Дизайн интерфейса","Размер экрана"],
+["Что должно быть у каждого риска в реестре?","Владелец","Логотип","Пароль"]],
+[["Что такое идентификация?","Пользователь называет себя","Проверка пароля","Выдача прав"],
+["Какой пароль лучше?","Длинный и уникальный","Дата рождения","Один на все сайты"],
+["Где удобно хранить много паролей?","В менеджере паролей","На стикере у монитора","В переписке"],
+["Что такое разделение обязанностей?","Важную операцию выполняют разные люди","Все делают всё","Один админ на всю компанию без контроля"],
+["Что такое PAM?","Контроль привилегированных учётных записей","Вид вируса","Тип кабеля"],
+["Где особенно нужна MFA?","В почте и банке","Только в играх","Нигде"],
+["Что делать с заводским PIN токена?","Сменить","Оставить","Написать на корпусе"]],
+[["Что делает SSH?","Даёт защищённый удалённый доступ","Раздаёт IP-адреса","Печатает документы"],
+["Порт HTTPS по умолчанию?","443","21","23"],
+["Что такое VLAN?","Логическое разделение сети","Вид антивируса","Оптический кабель"],
+["Какая защита Wi-Fi лучше?","WPA3","WEP","Открытая сеть"],
+["Гостевой Wi-Fi должен:","Не видеть внутренние ресурсы","Иметь доступ к серверам","Быть в одной сети с бухгалтерией"],
+["Сколько уровней в модели OSI?","7","3","12"],
+["Для чего DMARC?","Задаёт, что делать с поддельными письмами","Шифрует диск","Ускоряет Wi-Fi"]],
+[["Что делает пакетный фильтр?","Смотрит на адреса и порты","Читает мысли","Делает копии"],
+["Что такое СКУД?","Система контроля и управления доступом","Сканер уязвимостей","Вид шифра"],
+["Заменяет ли RAID резервную копию?","Нет","Да","Только по выходным"],
+["Что такое TPM?","Чип для хранения ключей устройства","Тип монитора","Протокол почты"],
+["Для чего криптошлюз?","Шифрует канал между площадками","Охлаждает серверы","Чистит диски"],
+["Где IPS может блокировать атаку?","Стоя в разрыв канала","Лёжа в шкафу","Только на копии трафика"],
+["Что переживает RAID 1?","Отказ одного диска из пары","Кражу сервера","Удаление файла"]],
+[["Что такое вишинг?","Обман по телефону","Атака на Wi-Fi","Вид копии"],
+["Что такое троян?","Вредонос под видом полезной программы","Защитный экран","Сетевой кабель"],
+["Что делает руткит?","Скрывает присутствие нарушителя","Обновляет систему","Считает трафик"],
+["Чем рискованны пиратские программы?","Могут содержать вредоносный код","Работают слишком быстро","Ничем"],
+["«Служба банка» просит код из SMS. Что делать?","Положить трубку и позвонить по номеру с карты","Продиктовать","Прислать фото карты"],
+["Гарантирует ли выкуп возврат данных?","Нет","Да, всегда","Да, по закону"],
+["Что такое zero-day?","Уязвимость, для которой ещё нет исправления","Первый день работы","Пустой пароль"]],
+[["Сколько ключей в асимметричной паре?","Два","Один","Десять"],
+["Пример симметричного шифра?","AES","RSA","SHA-256"],
+["Можно ли из хеша получить исходный пароль обратным преобразованием?","Нет","Да, открытым ключом","Да, всегда"],
+["Зачем нужна соль?","Чтобы одинаковые пароли давали разные хеши","Чтобы ускорить вход","Чтобы сжать файл"],
+["Кто выпускает сертификаты?","Удостоверяющий центр","Интернет-провайдер","Антивирус"],
+["Что делают при утечке закрытого ключа?","Отзывают сертификат","Ничего","Публикуют ключ"],
+["«Кузнечик» — это:","Шифр из ГОСТ","Сканер портов","Вид вируса"]],
+[["Какой закон об электронной подписи?","63-ФЗ","152-ФЗ","187-ФЗ"],
+["За что отвечает ст. 273 УК РФ?","Вредоносные программы","Рекламу","Парковку"],
+["Приказ ФСТЭК № 239 касается:","Значимых объектов КИИ","Только домашних ПК","Дорожного движения"],
+["Приказ ФСТЭК № 21 касается:","Персональных данных","Спутников","Кассовых аппаратов"],
+["Срок первичного уведомления об утечке ПДн?","24 часа","1 месяц","1 год"],
+["Что такое ГосСОПКА?","Система обнаружения и ликвидации компьютерных атак","Антивирус","Поисковик"],
+["Международный стандарт управления ИБ?","ISO/IEC 27001","ISO 9660","USB 3.0"]],
+[["Первый этап плана реагирования?","Подготовка","Выводы","Восстановление"],
+["Что показывает RTO?","За сколько нужно восстановиться","Объём диска","Число сотрудников"],
+["Что такое IoC?","Признак компрометации","Вид ИБП","Тип договора"],
+["Является ли синхронизация с облаком полной копией?","Нет","Да, всегда","Только ночью"],
+["Взломали почту. Что сделать сначала?","Сменить пароль с чистого устройства","Удалить интернет","Купить новый монитор"],
+["Что такое SOC?","Центр мониторинга безопасности","Социальная сеть","Вид кабеля"],
+["Инкрементная копия содержит:","Изменения после последней копии","Всегда всё","Только фото"]]];
+EXTRA.forEach((q,i)=>T[i].q.push(...q));
+
+// тренажёры
+const GAMES=[["game-phish","🎣","Поймай фишинг","Отличите обман от обычного сообщения"],["game-pass","🔑","Крепость пароля","Живая оценка стойкости"],["game-cipher","🔐","Шифр Цезаря","Шифруйте текст на лету"],["game-pairs","🧩","Найди пару","Соедините термин и значение"],["game-order","🚨","Останови инцидент","Расставьте действия по порядку"]];
+const MAILS=[["support@sberbank-secure-login.top","Ваша карта заблокирована! Срочно перейдите по ссылке и введите CVV.",1,"Чужой домен, срочность и просьба назвать CVV."],["Коллега из соседнего отдела","Напоминаю: планёрка в четверг в 11:00, переговорная 3.",0,"Нет ссылок, вложений и просьб о данных."],["Директор (личный адрес)","Я на совещании, не звони. Срочно оплати счёт по новым реквизитам.",1,"Давление и запрет перезвонить — классика обмана."],["Служба доставки","Посылка ждёт. Доплатите 49 ₽ по ссылке bit.ly/x7Qa.",1,"Короткая ссылка скрывает адрес, мелкая доплата ради данных карты."],["Отдел кадров","График отпусков лежит в обычной общей папке. Проверьте свои даты до пятницы.",0,"Знакомое место хранения, данные не запрашивают."],["IT-поддержка","Пришлите ваш пароль ответным письмом, мы обновляем базу.",1,"Настоящая поддержка пароль не спрашивает."],["Знакомый в мессенджере","Привет, проголосуй за мою дочку! Для входа введи код из SMS.",1,"Код из SMS отдаёт доступ к вашему аккаунту."],["Банк в приложении","Операция на 350 ₽ в кафе выполнена.",0,"Уведомление ничего не требует."]];
+const STEPS=["Обнаружить и подтвердить инцидент","Изолировать заражённые узлы","Устранить причину","Восстановить из резервных копий","Разобрать выводы"];
+let G1=null;
+const gbtn=(a,t,c)=>"<button type='button' class='"+(c||"btn")+"' data-g='"+a+"'>"+t+"</button>";
+const tiles=()=>"<div class='cards'>"+GAMES.map(x=>"<a class='card game' href='#"+x[0]+"'><span class='ico'>"+x[1]+"</span><b>"+x[2]+"</b><small>"+x[3]+"</small></a>").join("")+"</div>";
+function newGame(id){
+ if(isPic(id)){picNew(id);return}
+ if(id==="game-phish")G1={id,list:mix(MAILS),n:0,ok:0,said:null};
+ if(id==="game-pairs"){const set=mix(G).slice(0,5);G1={id,set,left:mix(set.map((_,i)=>i)),right:mix(set.map((_,i)=>i)),done:[],pick:null,miss:0,bad:null}}
+ if(id==="game-order")G1={id,pool:mix(STEPS),n:0,miss:0,bad:null};
+ if(id==="game-pass"||id==="game-cipher")G1={id};
+}
+function gameBody(){
+ const s=G1;
+ if(isPic(s.id))return picBody(s);
+ if(s.id==="game-phish"){
+  if(s.n>=s.list.length)return "<div class='result'><div class='big'>"+(s.ok>=7?"🏆":"🎣")+"</div><h2>Верно "+s.ok+" из "+s.list.length+"</h2></div>"+gbtn("restart","Сыграть ещё");
+  const m=s.list[s.n];
+  return "<p>Сообщение "+(s.n+1)+" из "+s.list.length+" · очки: "+s.ok+"</p><div class='mail'><small>От: "+m[0]+"</small><p>"+m[1]+"</p></div>"+(s.said===null?"<div class='two'>"+gbtn("ph1","🚩 Фишинг","btn red")+gbtn("ph0","✅ Нормально","btn green")+"</div>":"<div class='result'><b>"+(s.said===m[2]?"Верно! 🎉":"Ошибка 😕")+"</b><p>"+m[3]+"</p></div>"+gbtn("next","Дальше"));
+ }
+ if(s.id==="game-pass")return "<p>Придумайте <b>пример</b> пароля. Настоящие свои пароли не вводите нигде для проверки. Введённое никуда не отправляется и не сохраняется.</p><input class='field' id='pw' autocomplete='off' placeholder='Пример пароля'><div class='meter'><i id='fill'></i></div><p id='verdict'>Начните печатать…</p>";
+ if(s.id==="game-cipher")return "<p>Каждая буква сдвигается по алфавиту. Такой шифр легко взломать перебором: для защиты он не годится.</p><input class='field' id='plain' placeholder='Напишите слово по-русски' value='безопасность'><p>Сдвиг: <b id='kv'>3</b></p><input type='range' id='key' min='1' max='32' value='3'><div class='mail' id='enc'></div>";
+ if(s.id==="game-pairs"){
+  if(s.done.length===s.set.length)return "<div class='result'><div class='big'>🧩</div><h2>Все пары найдены!</h2><p>Ошибок: "+s.miss+"</p></div>"+gbtn("restart","Новый набор");
+  const col=(side,arr,k)=>"<div>"+arr.map(i=>gbtn(side+i,s.set[i][k],"tile"+(s.done.includes(i)?" ok":"")+(s.pick===i&&side==="l"?" sel":"")+(s.bad===side+i?" bad":""))).join("")+"</div>";
+  return "<p>Нажмите термин, затем его значение.</p><div class='two'>"+col("l",s.left,0)+col("r",s.right,1)+"</div>";
+ }
+ if(s.n===STEPS.length)return "<div class='result'><div class='big'>🛡</div><h2>Инцидент остановлен!</h2><p>Ошибок: "+s.miss+"</p></div>"+gbtn("restart","Ещё раз");
+ return "<p>Сервер заражён! Нажимайте действия в правильном порядке.</p><div class='meter'><i style='width:"+s.n/STEPS.length*100+"%;background:#1a9e50'></i></div>"+STEPS.slice(0,s.n).map((t,i)=>"<div class='tile ok'>"+(i+1)+". "+t+"</div>").join("")+s.pool.filter(t=>STEPS.indexOf(t)>=s.n).map(t=>gbtn("s"+STEPS.indexOf(t),t,"tile"+(s.bad===STEPS.indexOf(t)?" bad":""))).join("");
+}
+function gamePage(id){
+ const info=GAMES.find(x=>x[0]===id);
+ if(!info)return "<h1>Тренажёры</h1><p>Практика отдельно от тем курса.</p>"+tiles();
+ newGame(id);
+ return "<div class='crumbs'><a href='#games'>Тренажёры</a></div><h1>"+info[1]+" "+info[2]+"</h1><div id='game'>"+gameBody()+"</div>";
+}
+function cheer(ok){mood(ok?"joy":"sad",1600);act(ok?"jump":"shake",1500)}
+function liveGame(){
+ const pw=document.getElementById("pw"),pl=document.getElementById("plain");
+ if(pw&&pw.value!==undefined){const v=pw.value;let n=0;if(v.length>=8)n++;if(v.length>=12)n++;if(v.length>=16)n++;if(/[a-zа-я]/.test(v)&&/[A-ZА-Я]/.test(v))n++;if(/\d/.test(v))n++;if(/[^a-zа-яё0-9]/i.test(v))n++;
+  if(/^(.)\1+$|12345|qwerty|password|пароль|йцукен/i.test(v))n=Math.min(n,1);if(v.length<8)n=Math.min(n,2);
+  const f=document.getElementById("fill");f.style.width=(v?Math.max(8,n/6*100):0)+"%";f.style.background="hsl("+n*20+" 75% 45%)";
+  document.getElementById("verdict").textContent=!v?"Начните печатать…":(n<=2?"😟 Слабый":n<=4?"🙂 Средний":"💪 Крепкий")+" · символов: "+v.length+(v.length<12?". Сделайте длиннее 12.":"")}
+ if(pl&&pl.value!==undefined){const k=+document.getElementById("key").value,A="абвгдеёжзийклмнопрстуфхцчшщъыьэюя";document.getElementById("kv").textContent=k;
+  document.getElementById("enc").textContent=[...pl.value.toLowerCase()].map(c=>{const i=A.indexOf(c);return i<0?c:A[(i+k)%33]}).join("")}
+}
+function play(a){
+ const s=G1;s.bad=null;
+ if(isPic(s.id)){if(a==="restart"){newGame(s.id);document.getElementById("game").innerHTML=gameBody()}else picPlay(s,a);return}
+ if(a==="restart")newGame(s.id);
+ else if(a==="ph0"||a==="ph1"){s.said=+a[2];const ok=s.said===s.list[s.n][2];if(ok)s.ok++;cheer(ok)}
+ else if(a==="next"){s.n++;s.said=null}
+ else if(s.id==="game-pairs"){const i=+a.slice(1);if(a[0]==="l")s.pick=i;else if(s.pick!==null){if(s.pick===i){s.done.push(i);s.pick=null;cheer(true)}else{s.miss++;s.bad=a;cheer(false)}}}
+ else if(s.id==="game-order"){const i=+a.slice(1);if(i===s.n){s.n++;cheer(true)}else{s.miss++;s.bad=i;cheer(false)}}
+ document.getElementById("game").innerHTML=gameBody();
+ if(s.n===STEPS.length&&s.id==="game-order"||s.done&&s.done.length===s.set.length||s.id==="game-phish"&&s.n===s.list.length){confetti();reward(s.id)}
+}
+function useHint(n){
+ if(quiz.hint)return;quiz.hint=true;
+ const f=document.querySelectorAll("fieldset")[n],q=quiz.qs[n];
+ const wrong=mix([...f.querySelectorAll("input")].filter(i=>q.opts[i.value]!==q.right))[0];
+ wrong.checked=false;wrong.disabled=true;wrong.parentNode.classList.add("gone");
+ app.querySelectorAll(".hint").forEach(b=>b.remove());
+ wrong.dispatchEvent(new Event("change",{bubbles:true}));
+ say("💡 Убрал один неверный вариант в вопросе "+(n+1)+". Это была единственная подсказка на этот тест.");mood("wow");act("wave");
+}
+function reveal(){
+ if(typeof IntersectionObserver!=="function")return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}}));
+ app.querySelectorAll(".card,h2,.scroll").forEach((el,i)=>{el.classList.add("reveal");el.style.transitionDelay=(i%4)*70+"ms";io.observe(el);el.addEventListener("transitionend",()=>{el.classList.remove("reveal","show");el.style.transitionDelay=""},{once:true})});
+}
+
+// задания с картинками (все рисунки свои, SVG)
+GAMES.unshift(["game-office","🕵️","Опасности в офисе","Найдите нарушения на картинке"],["game-screen","📱","Подозрительный экран","Найдите признаки обмана"],["game-device","🖥","Угадай устройство","Определите оборудование по рисунку"],["game-net","🗺","Собери сеть","Расставьте устройства по местам"]);
+const R=(x,y,w,h,f,r)=>"<rect x='"+x+"' y='"+y+"' width='"+w+"' height='"+h+"' rx='"+(r||0)+"' fill='"+f+"'/>";
+const Tx=(x,y,t,s,f)=>"<text x='"+x+"' y='"+y+"' font-size='"+(s||11)+"' fill='"+(f||"#1c2733")+"' text-anchor='middle'>"+t+"</text>";
+const Ci=(x,y,r,f)=>"<circle cx='"+x+"' cy='"+y+"' r='"+r+"' fill='"+f+"'/>";
+const SCENES={
+ "game-office":{view:"0 0 320 260",task:"Нажимайте на всё, что нарушает безопасность.",
+  bg:()=>R(0,0,320,190,"#cfe3f5")+R(0,190,320,70,"#b08968")+R(20,20,80,60,"#8ecdf5",4)+R(58,20,4,60,"#fff")+R(30,150,180,12,"#7a5230",3)+R(40,162,8,70,"#5c3d24")+R(192,162,8,70,"#5c3d24")+R(232,50,70,150,"#3b4654",4)+R(240,60,54,130,"#1c2430",2)+[72,98,124,150].map(y=>R(244,y,46,16,"#4b5a6d",2)+Ci(251,y+8,3,"#3ddc84")).join("")+"<g>"+R(132,205,44,34,"#2f6f4f",6)+Ci(154,196,15,"#3f9b6c")+"</g>",
+  spots:[
+   ["Незаблокированный компьютер: уходя, блокируйте экран.",R(78,84,76,52,"#27313f",4)+R(83,89,66,42,"#fff")+Tx(116,106,"ЗАРПЛАТЫ",10,"#b00020")+R(92,113,48,4,"#9aa")+R(92,121,48,4,"#9aa")+R(110,136,12,14,"#27313f")],
+   ["Пароль на стикере виден всем. Используйте менеджер паролей.",R(150,78,40,34,"#ffe066",2)+Tx(170,92,"пароль:",9)+Tx(170,104,"12345",10)],
+   ["Найденную флешку нельзя вставлять: на ней может быть вредонос.",R(56,139,26,11,"#d64040",2)+R(82,141,9,7,"#c9d1da")+Tx(69,135,"?",13)],
+   ["Секретные документы оставлены на столе.",R(160,140,44,10,"#fff")+R(164,134,44,10,"#f4f4f4")+Tx(186,142,"СЕКРЕТНО",7,"#b00020")],
+   ["Дверь серверной стойки открыта: доступ к оборудованию есть у любого.","<path d='M302 50l16 10v128l-16 12z' fill='#8fa3bb' stroke='#3b4654' stroke-width='2'/>"+Ci(307,126,3,"#ffd43b")]]},
+ "game-screen":{view:"0 0 240 340",task:"Это сообщение на телефоне. Найдите 4 признака обмана.",
+  bg:()=>R(10,0,220,340,"#1c2430",26)+R(20,18,200,304,"#fff",12)+R(34,166,172,6,"#d5dbe3",3)+R(34,180,140,6,"#d5dbe3",3),
+  spots:[
+   ["Адрес похож на настоящий, но домен чужой.",R(30,32,180,30,"#eef1f5",15)+Tx(120,51,"gos-uslugi.pay-check.top",11)],
+   ["Обещание лёгких денег — приманка.",R(34,78,172,36,"#e3f7ea",8)+Tx(120,101,"Вам положено 48 700 ₽!",13,"#12803d")],
+   ["Таймер торопит, чтобы вы не успели подумать.",R(60,126,120,28,"#ffe3e3",14)+Tx(120,145,"Осталось 02:59",12,"#b00020")],
+   ["Для получения денег не нужен CVV. Это кража данных карты.",R(34,208,172,34,"#f4f6f9",8)+Tx(120,230,"Введите CVV карты",12,"#5d6b7c")+R(34,254,172,38,"#2563eb",10)+Tx(120,278,"Получить",13,"#fff")]]}};
+const DEV=[
+ ["Межсетевой экран",R(20,35,160,60,"#c0392b",8)+[48,66,84].map(y=>R(20,y,160,2,"#fff")).join("")+[60,100,140].map(x=>R(x,35,2,13,"#fff")+R(x,66,2,18,"#fff")).join("")],
+ ["Маршрутизатор с Wi-Fi",R(40,70,120,32,"#34495e",8)+R(55,30,6,42,"#34495e",3)+R(139,30,6,42,"#34495e",3)+[70,90,110].map(x=>Ci(x,86,4,"#3ddc84")).join("")+"<path d='M80 48q20-20 40 0M88 58q12-12 24 0' fill='none' stroke='#2563eb' stroke-width='5' stroke-linecap='round'/>"],
+ ["Аппаратный токен",R(45,50,80,36,"#2563eb",10)+R(125,57,34,22,"#aab4c0",2)+R(146,62,7,4,"#333")+R(146,71,7,4,"#333")+Ci(75,68,10,"#ffd43b")],
+ ["ИБП",R(55,20,90,90,"#2c3e50",8)+R(70,32,60,28,"#9be7c0",3)+Tx(100,52,"⚡ 87%",15)+Ci(80,86,9,"#3ddc84")+R(102,76,30,20,"#111",3)],
+ ["Камера видеонаблюдения",R(30,20,8,60,"#7f8c9b")+R(38,44,30,8,"#7f8c9b")+R(65,35,90,44,"#dfe6ee",12)+Ci(155,57,20,"#34495e")+Ci(155,57,9,"#5ee6ff")+Ci(82,48,4,"#e74c3c")],
+ ["Сервер в стойке",R(45,10,110,110,"#3b4654",6)+[20,45,70,95].map(y=>R(54,y,92,18,"#1c2430",3)+Ci(64,y+9,3,"#3ddc84")+R(100,y+7,38,4,"#8fa3bb")).join("")]];
+const NET=[["Межсетевой экран","Граница между интернетом и сетью"],["Веб-сервер","DMZ: доступен из интернета"],["База данных","Внутренний сегмент серверов"],["Гостевой Wi-Fi","Изолированная гостевая зона"]];
+const svg=(view,body)=>"<svg class='pic' viewBox='"+view+"'>"+body+"</svg>";
+function picNew(id){
+ if(SCENES[id])G1={id,found:[],tries:0,msg:""};
+ if(id==="game-device")G1={id,list:mix(DEV),n:0,ok:0,said:null};
+ if(id==="game-net")G1={id,pool:mix(NET.map((_,i)=>i)),found:[],pick:null,miss:0,msg:""};
+ if(G1&&G1.id===id&&id==="game-device")G1.opts=options(G1);
+}
+const options=s=>s.n<s.list.length?mix([s.list[s.n][0],...mix(DEV.map(d=>d[0]).filter(n=>n!==s.list[s.n][0])).slice(0,2)]):[];
+function picBody(s){
+ const sc=SCENES[s.id];
+ if(sc){
+  const all=s.found.length===sc.spots.length;
+  return "<p>"+sc.task+" Найдено: <b>"+s.found.length+" из "+sc.spots.length+"</b></p>"+svg(sc.view,"<rect width='100%' height='100%' fill='transparent' data-g='miss'/><g data-g='miss'>"+sc.bg()+"</g>"+sc.spots.map((p,i)=>"<g data-g='f"+i+"' class='spot"+(s.found.includes(i)?" hit":"")+"'>"+p[1]+"</g>").join(""))+"<div class='mail' aria-live='polite'>"+(s.msg||"Присмотритесь внимательно 👀")+"</div>"+(all?"<div class='result'><div class='big'>🏆</div><h2>Всё найдено!</h2><p>Лишних нажатий: "+s.tries+"</p></div>"+gbtn("restart","Ещё раз"):gbtn("tip","Показать, где искать","btn ghost"));
+ }
+ if(s.id==="game-device"){
+  if(s.n>=s.list.length)return "<div class='result'><div class='big'>🖥</div><h2>Верно "+s.ok+" из "+s.list.length+"</h2></div>"+gbtn("restart","Сыграть ещё");
+  const d=s.list[s.n];
+  return "<p>Что изображено? "+(s.n+1)+" из "+s.list.length+"</p>"+svg("0 0 200 130",d[1])+s.opts.map((o,k)=>gbtn("d"+k,o,"tile"+(s.said!==null&&o===d[0]?" ok":s.said===k?" bad":""))).join("")+(s.said!==null?gbtn("dn","Дальше"):"");
+ }
+ const zone=(i,x,y,t)=>"<g data-g='z"+i+"' class='spot'>"+"<rect x='"+x+"' y='"+y+"' width='140' height='64' rx='10' fill='"+(s.found.includes(i)?"#c8f0d8":"#fff")+"' stroke='#7c3aed' stroke-width='2' stroke-dasharray='"+(s.found.includes(i)?"0":"6 4")+"'/>"+Tx(x+70,y+20,t,11,"#5d6b7c")+Tx(x+70,y+46,s.found.includes(i)?NET[i][0]:"?",12)+"</g>";
+ const done=s.found.length===NET.length;
+ return "<p>Выберите устройство, затем нажмите на его место на схеме.</p>"+svg("0 0 320 272","<path class='flow' d='M160 40V80M160 112L80 150M160 112L240 150M240 196V200' stroke='#7c3aed' stroke-width='3' fill='none'/><path class='flow' d='M160 112V204' stroke='#7c3aed' stroke-width='3' fill='none'/>"+R(105,6,110,36,"#2563eb",18)+Tx(160,29,"☁ Интернет",13,"#fff")+zone(0,90,62,"Граница")+zone(1,6,132,"DMZ")+zone(3,174,132,"Для посетителей")+zone(2,90,204,"Внутренняя сеть"))+s.pool.filter(i=>!s.found.includes(i)).map(i=>gbtn("n"+i,NET[i][0],"tile"+(s.pick===i?" sel":""))).join("")+"<div class='mail' aria-live='polite'>"+(done?"🏆 Сеть собрана! Ошибок: "+s.miss:s.msg||"Начните с любого устройства.")+"</div>"+(done?gbtn("restart","Ещё раз"):"");
+}
+function picPlay(s,a){
+ const sc=SCENES[s.id];let won=false;
+ if(sc){
+  if(a==="tip"){const i=sc.spots.findIndex((_,i)=>!s.found.includes(i));s.glow=i}
+  else if(a==="miss"){s.tries++;s.msg="Здесь всё в порядке. Ищите дальше.";mood("think")}
+  else if(a[0]==="f"){const i=+a.slice(1);s.msg="✅ "+sc.spots[i][0];if(!s.found.includes(i)){s.found.push(i);s.glow=null;cheer(true);won=s.found.length===sc.spots.length}}
+ }else if(s.id==="game-device"){
+  if(a==="dn"){s.n++;s.said=null;s.opts=options(s);won=s.n===s.list.length}
+  else if(a[0]==="d"&&s.said===null){s.said=+a.slice(1);const ok=s.opts[s.said]===s.list[s.n][0];if(ok)s.ok++;cheer(ok)}
+ }else{
+  if(a[0]==="n")s.pick=+a.slice(1);
+  else if(a[0]==="z"){const i=+a.slice(1);
+   if(s.pick===null)s.msg="Сначала выберите устройство ниже.";
+   else if(s.pick===i){s.found.push(i);s.pick=null;s.msg="✅ "+NET[i][0]+" — "+NET[i][1]+".";cheer(true);won=s.found.length===NET.length}
+   else{s.miss++;s.msg="Не туда. Подумайте, кому нужен доступ к этому устройству.";cheer(false)}}
+ }
+ document.getElementById("game").innerHTML=picBody(s);
+ if(s.glow!=null){const el=document.querySelector("[data-g=f"+s.glow+"]");if(el)el.classList.add("glow")}
+ if(won){confetti();reward(s.id)}
+}
+const isPic=id=>SCENES[id]||id==="game-device"||id==="game-net";
+
+let prog={};try{prog=JSON.parse(localStorage.getItem("ib-course"))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem("ib-course",JSON.stringify(prog))}catch(e){}};
+const PASS=0.8;
+const passed=k=>(prog[k]||0)>=PASS;
+const topicsDone=()=>T.filter((_,i)=>passed(i)).length;
+const percent=()=>Math.round((topicsDone()+(passed("exam")?1:0))/(T.length+1)*100);
+const bar=()=>"<p><b>Обучение пройдено на "+percent()+"%</b></p><progress max='100' value='"+percent()+"'></progress>";
+const btn=(href,t)=>"<p><a class='btn' href='#"+href+"'>"+t+"</a></p>";
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let quiz=null;
+function makeQuiz(key){
+ const qs=key==="exam"?mix(mix(FINAL).slice(0,12).concat(T.map(m=>mix(m.q)[0]))):mix(T[key].q);
+ quiz={key,qs:qs.map(q=>({q:q[0],right:q[1],opts:mix(q.slice(1))}))};
+ return "<div id='count'>Отвечено: 0 из "+quiz.qs.length+"</div>"+quiz.qs.map((q,n)=>"<fieldset data-n='"+n+"'><legend>"+(n+1)+". "+q.q+"</legend><button type='button' class='hint' data-h='"+n+"'>💡 Подсказка (1 на тест)</button>"+q.opts.map((o,k)=>"<label><input type='radio' name='q"+n+"' value='"+k+"'><span>"+o+"</span></label>").join("")+"</fieldset>").join("")+"<div id='result' aria-live='polite'></div><button class='btn' id='send'>Проверить</button>";
+}
+function checkQuiz(){
+ const out=document.getElementById("result"),sets=[...document.querySelectorAll("fieldset")];
+ const picks=sets.map(f=>f.querySelector("input:checked"));
+ if(picks.some(p=>!p)){out.innerHTML="<p><b>Ответьте на все вопросы.</b></p>";return}
+ let ok=0;
+ sets.forEach((f,n)=>{const q=quiz.qs[n],good=q.opts[picks[n].value]===q.right;if(good)ok++;
+  f.querySelectorAll("input").forEach(i=>{i.disabled=true;if(q.opts[i.value]===q.right)i.parentNode.classList.add("right");else if(i.checked)i.parentNode.classList.add("wrong")})});
+ const k=quiz.key,score=ok/sets.length;
+ prog[k]=Math.max(prog[k]||0,score);save();
+ const next=k==="exam"?btn("course","К списку тем"):score<PASS?btn("course-"+(k+1),"Повторить тему"):k+1<T.length?btn("course-"+(k+2),"Следующая тема"):btn("course","К списку тем");
+ document.getElementById("send").remove();document.getElementById("count").remove();app.querySelectorAll(".hint").forEach(b=>b.remove());
+ showResult(out,ok,sets.length,next);
+}
+function coursePage(id){
+ const m=id.match(/^course-(\d+)(-test)?$/);
+ if(id==="exam"){
+  if(topicsDone()<T.length)return "<h1>Итоговый экзамен</h1><p>Откроется после зачёта всех тем. Сейчас зачтено "+topicsDone()+" из "+T.length+".</p>"+btn("course","К списку тем");
+  return "<h1>Итоговый экзамен</h1><p>"+(12+T.length)+" вопросов по всем темам. Для зачёта нужно 80%.</p>"+makeQuiz("exam");
+ }
+ if(m&&T[m[1]-1]){
+  const i=m[1]-1,t=T[i],crumbs="<div class='crumbs'><a href='#course'>Обучение</a> › Тема "+(i+1)+"</div>";
+  if(m[2])return crumbs+"<h1>Тест: "+t.t+"</h1><p>"+t.q.length+" вопросов. Для зачёта нужно 80%.</p>"+makeQuiz(i);
+  // урок собирается из тезисов и полных статей справочника
+  return crumbs+"<h1>"+t.t+"</h1><p>"+t.x+"</p>"+t.a.map(a=>h(P[a].title)+"<p>"+P[a].lead+"</p>"+links(P[a].body)).join("")+btn(id+"-test","Пройти тест по теме");
+ }
+ return "<h1>Обучение</h1><p>Читайте тему, затем проходите тест. Зачёт — от 80%. В конце итоговый экзамен.</p>"+bar()+"<div class='cards one'>"+T.map((t,i)=>"<a class='card' href='#course-"+(i+1)+"'><b>"+(passed(i)?"✅ ":"")+(i+1)+". "+t.t+"</b><small>"+(prog[i]===undefined?"Тест не пройден":"Лучший результат: "+Math.round(prog[i]*100)+"%")+"</small></a>").join("")+"<a class='card' href='#exam'><b>"+(passed("exam")?"🏆 ":topicsDone()<T.length?"🔒 ":"")+"Итоговый экзамен</b><small>"+(prog.exam===undefined?"По всем темам":"Лучший результат: "+Math.round(prog.exam*100)+"%")+"</small></a></div><p style='margin-top:16px'><button class='btn' id='reset'>"+"Сбросить прогресс</button></p>";
+}
+
+const G=[["VLAN","Виртуальная локальная сеть"],["SOC","Центр мониторинга безопасности"],["DMZ","Зона для серверов, доступных извне"],["TLS","Протокол защиты передаваемых данных"],["Эксплойт","Способ использовать уязвимость"],["Патч","Исправление программы"],["Инсайдер","Нарушитель из числа своих"],["MITM","Перехват между двумя сторонами"],["XSS","Внедрение скрипта в веб-страницу"],["SQL-инъекция","Внедрение команд в запрос к базе"],["Брутфорс","Перебор паролей"],["Фаззинг","Проверка случайными данными"],["APT","Долгая целенаправленная атака"],["Ботнет","Сеть заражённых устройств под чужим управлением"],["Бэкдор","Скрытый вход в систему"],["CVE","Идентификатор известной уязвимости"],["CVSS","Оценка серьёзности уязвимости от 0 до 10"],["Zero-day","Уязвимость, для которой ещё нет исправления"],["Honeypot","Приманка для нарушителя"],["IoC","Признак компрометации"],["Пентест","Согласованная проверка защиты"],["Соль","Случайная добавка к паролю перед хешированием"],["Харденинг","Усиление настроек системы"],["СЗИ","Средство защиты информации"]];
+const C=["Пароли длинные, уникальные, в менеджере паролей","Включена двухфакторная защита почты и банка","Обновления ставятся автоматически","Есть резервная копия вне устройства","Диск или телефон зашифрован, есть блокировка экрана","На роутере сменён пароль и включён WPA2/WPA3","Незнакомые ссылки и вложения не открываются","Коды из SMS никому не сообщаются","Резервные коды входа сохранены в надёжном месте","Удалены ненужные приложения и расширения","Проверен список устройств, где выполнен вход","Для разных сервисов важное не завязано на один телефон"];
+
+const app=document.getElementById("app"),q=document.getElementById("q");
+let done={};try{done=JSON.parse(localStorage.getItem("ib-check"))||{}}catch(e){}
+const sname=id=>(S.find(s=>s[0]===id)||[,""])[1];
+const links=t=>t.replace(/\[\[(\w+)\|([^\]]+)\]\]/g,"<a href='#$1'>$2</a>");
+const cards=ids=>"<div class='cards'>"+ids.map(i=>"<a class='card' href='#"+i+"'><b>"+P[i].title+"</b><small>"+P[i].lead+"</small></a>").join("")+"</div>";
+const HOME="<h1>Информационная безопасность</h1><p>Это защита информации и систем от чтения, изменения и уничтожения теми, кому это не разрешено.</p>"
++h("Три главных свойства")+ul(["<b>Конфиденциальность</b>: видят только те, кому положено","<b>Целостность</b>: данные не изменены незаметно","<b>Доступность</b>: всё работает, когда нужно"])+"<p>Подробнее: [[cia|триада КЦД]].</p>"
++h("Главные угрозы")+cards(["phishing","ransomware","malware","ddos"])
++h("Основное оборудование")+cards(["ngfw","ids","vpngw","hsm"])+"<p>[[hardware|Всё оборудование]]</p>"
++h("Как защититься")+ul(["Уникальные пароли и [[mfa|двухфакторный вход]]","Регулярные обновления","[[backup|Резервные копии]]","Осторожность с письмами и ссылками"])+"<p>[[checklist|Пройти чек-лист]]</p>"
++h("Законы")+ul(["[[pdn|152-ФЗ]]: персональные данные","[[kii|187-ФЗ]]: критическая инфраструктура","[[fstec|Приказы ФСТЭК]]: требования к защите"]);
+const inSec=s=>Object.keys(P).filter(i=>P[i].sec===s);
+function glossary(){return "<h1>Словарь</h1>"+tb(["Термин","Значение"],G)}
+const norm=t=>t.toLowerCase().replace(/ё/g,"е").replace(/[«»]/g,"").trim();
+const plain=t=>t.replace(/\[\[\w+\|/g," ").replace(/<[^>]+>|\]\]/g," ");
+// Баллы: название > синоним > подзаголовок или описание > текст статьи
+function search(term){
+ const t=norm(term),words=t.split(/\s+/);
+ const items=S.slice(1).map(s=>({id:s[0],title:s[1],lead:"Раздел",body:""})).concat(Object.keys(P).map(id=>({id,title:P[id].title,lead:P[id].lead,body:P[id].body})));
+ return items.map(it=>{
+  const title=norm(it.title),al=norm(ALIAS[it.id]||""),lead=norm(it.lead),all=title+" "+al+" "+lead+" "+norm(plain(it.body));
+  if(!words.every(w=>all.includes(w)))return null;
+  const starts=x=>words.every(w=>x.split(/[\s:,()—-]+/).some(p=>p.startsWith(w)));
+  const score=title===t?1000:title.startsWith(t)?800:starts(title)?600:title.includes(t)?500:al&&starts(al)?550:words.every(w=>title.includes(w))?300:lead.includes(t)?100:all.includes(t)?20:10;
+  return {...it,score};
+ }).filter(Boolean).sort((a,b)=>b.score-a.score);
+}
+function render(){
+ let id=location.hash.slice(1)||"home",html,sec;
+ const term=q.value.trim().toLowerCase();
+ if(term){
+  const res=search(term),g=G.filter(x=>norm(x.join(" ")).includes(norm(term)));
+  html="<h1>Результаты поиска</h1>"+(res.length?"<div class='cards one'>"+res.map(r=>"<a class='card' href='#"+r.id+"'><b>"+r.title+"</b><small>"+r.lead+"</small></a>").join("")+"</div>":"")+(g.length?h("Из словаря")+tb(["Термин","Значение"],g):"")+(!res.length&&!g.length?"<p>Ничего не найдено.</p>":"");
+ }else if(id==="exam"||/^course(-|$)/.test(id)){sec="course";html=coursePage(id)
+ }else if(/^games?(-|$)/.test(id)){sec="games";html=gamePage(id)
+ }else if(id==="skins"){sec=id;html=wardrobe()
+ }else if(P[id]){
+  const p=P[id];sec=p.sec;const l=inSec(sec),n=l.indexOf(id);
+  html="<div class='crumbs'><a href='#home'>Главная</a> › <a href='#"+sec+"'>"+sname(sec)+"</a></div><h1>"+p.title+"</h1><p>"+p.lead+"</p>"+links(p.body)+h("Ещё в разделе")+cards([l[(n+1)%l.length],l[(n+2)%l.length]].filter((x,k,a)=>x!==id&&a.indexOf(x)===k));
+ }else if(id==="glossary"){sec=id;html=glossary()}
+ else if(id==="checklist"){sec=id;html="<h1>Личный чек-лист</h1><p id='score'></p>"+C.map((t,i)=>"<label><input type='checkbox' data-i='"+i+"'"+(done[i]?" checked":"")+"><span>"+t+"</span></label>").join("")}
+ else if(inSec(id).length){sec=id;html="<h1>"+sname(id)+"</h1>"+cards(inSec(id))}
+ else{sec="home";html="<div class='hero'><div class='shield'>🛡</div><h1>Защити свой цифровой мир</h1><p>Справочник, курс и тренажёры по информационной безопасности</p><a class='btn light' href='#course'>"+(percent()?"Продолжить обучение":"Начать обучение")+"</a></div>"+bar()+h("Тренажёры")+tiles()+links(HOME.replace("<h1>Информационная безопасность</h1>",h("Что такое информационная безопасность")))}
+ app.innerHTML=html;
+ app.classList.remove("in");void app.offsetWidth;app.classList.add("in");
+ reveal();liveGame();
+ const nav=document.getElementById("tabs");
+ nav.innerHTML=S.map(s=>"<a href='#"+s[0]+"'"+(s[0]===sec?" class='on'":"")+">"+s[1]+"</a>").join("");
+ score();
+}
+function score(){const s=document.getElementById("score");if(s)s.textContent="Выполнено: "+C.filter((_,i)=>done[i]).length+" из "+C.length}
+let sure=false;
+app.addEventListener("click",e=>{const id=e.target.id,d=e.target.dataset||{};
+ const sk=e.target.closest&&e.target.closest("[data-skin]");if(sk){skin=sk.getAttribute("data-skin");try{localStorage.setItem("ib-skin",skin)}catch(x){}applySkin();render();act("dance");speak("Как вам мой новый образ?","joy")}
+ if(d.h!==undefined)useHint(+d.h);
+ const gt=e.target.closest&&e.target.closest("[data-g]");if(gt)play(gt.getAttribute("data-g"));
+ if(id==="send")checkQuiz();
+ if(id==="again"){render();scrollTo(0,0)}
+ if(id==="reset"){if(!sure){sure=true;e.target.textContent="Нажмите ещё раз, чтобы сбросить"}else{sure=false;prog={};save();hadGold=false;applySkin();render()}}
+});
+app.addEventListener("input",liveGame);
+app.addEventListener("change",e=>{const c=document.getElementById("count");if(c&&e.target.type==="radio")c.textContent="Отвечено: "+app.querySelectorAll("input[type=radio]:checked").length+" из "+quiz.qs.length;
+if(e.target.dataset.i===undefined)return;done[e.target.dataset.i]=e.target.checked;try{localStorage.setItem("ib-check",JSON.stringify(done))}catch(x){}score()});
+q.addEventListener("input",()=>{render();scrollTo(0,0)});
+q.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const r=search(q.value)[0];if(!r||!q.value.trim())return;q.value="";q.blur();if(location.hash==="#"+r.id)render();else location.hash=r.id});
+document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(a&&q.value){q.value="";if(a.hash===location.hash)render()}});
+const burger=document.getElementById("burger"),menu=document.getElementById("tabs");
+function toggle(o){menu.hidden=!o;burger.textContent=o?"✕":"☰";burger.setAttribute("aria-expanded",o)}
+burger.addEventListener("click",()=>toggle(menu.hidden));
+document.addEventListener("click",e=>{if(e.target!==burger&&(!menu.contains(e.target)||e.target.closest("a")))toggle(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false)});
+addEventListener("hashchange",()=>{toggle(false);q.value="";render();scrollTo(0,0)});
+// лицо помощника: эмоции переключаются атрибутом data-mood
+const BODY="<g class='legs'><rect x='32' y='122' width='13' height='22' rx='6' fill='var(--part,#8fa3bb)'/><rect x='55' y='122' width='13' height='22' rx='6' fill='var(--part,#8fa3bb)'/><rect x='27' y='139' width='22' height='10' rx='5' fill='#52667f'/><rect x='51' y='139' width='22' height='10' rx='5' fill='#52667f'/></g><g class='armL'><rect x='12' y='94' width='12' height='30' rx='6' fill='var(--part,#8fa3bb)'/><circle cx='18' cy='126' r='7' fill='var(--body,#dbe6f3)' stroke='#52667f' stroke-width='2'/></g><g class='armR'><rect x='76' y='94' width='12' height='30' rx='6' fill='var(--part,#8fa3bb)'/><circle cx='82' cy='126' r='7' fill='var(--body,#dbe6f3)' stroke='#52667f' stroke-width='2'/></g><rect x='44' y='84' width='12' height='10' fill='#52667f'/><rect x='24' y='90' width='52' height='38' rx='14' fill='var(--body,#dbe6f3)' stroke='#8fa3bb' stroke-width='2'/><path d='M50 98l11 4v8q-2 9-11 13-9-4-11-13v-8z' fill='#0b6bcb'/><path d='M45 110l4 4 7-8' fill='none' stroke='#fff' stroke-width='3'/>";
+const FACE="<svg viewBox='0 0 100 92' aria-hidden='true'><g class='head'><line x1='50' y1='8' x2='50' y2='22' stroke='#8fa3bb' stroke-width='4'/><circle class='lamp' cx='50' cy='8' r='6'/><rect x='6' y='42' width='10' height='22' rx='5' fill='var(--part,#8fa3bb)'/><rect x='84' y='42' width='10' height='22' rx='5' fill='var(--part,#8fa3bb)'/><rect x='12' y='20' width='76' height='68' rx='24' fill='var(--body,#dbe6f3)'/><rect x='21' y='30' width='58' height='48' rx='16' fill='#14202f'/><g class='eyes open'><ellipse cx='37' cy='49' rx='6' ry='8'/><ellipse cx='63' cy='49' rx='6' ry='8'/></g><g class='eyes joy line'><path d='M30 52q7-10 14 0M56 52q7-10 14 0'/></g><g class='eyes shut line'><path d='M31 50h12M57 50h12'/></g><path class='brows line' d='M29 39l13-5M71 39l-13-5'/><path class='mouth smile line' d='M39 63q11 9 22 0'/><path class='mouth sad line' d='M39 69q11-9 22 0'/><ellipse class='mouth o' cx='50' cy='66' rx='6' ry='6'/><ellipse class='mouth talk' cx='50' cy='66' rx='10' ry='6'/></g></svg>";
+const faces=[...document.querySelectorAll(".face")];faces.forEach(f=>f.innerHTML=f.closest("#bot")?FACE.replace("0 0 100 92'","0 0 100 152'").replace("aria-hidden='true'>","aria-hidden='true'>"+BODY):FACE);
+const robot=document.getElementById("bot");
+let actTimer;
+function act(a,ms){clearTimeout(actTimer);robot.dataset.act="";void robot.offsetWidth;robot.dataset.act=a;actTimer=setTimeout(()=>robot.dataset.act="",ms||1800)}
+// время от времени Бип сам машет, прыгает или танцует
+setInterval(()=>{if(chat.hidden&&!document.getElementById("send"))act(["wave","jump","dance","spin","stretch","peek"][Math.floor(Math.random()*6)])},5000);
+setTimeout(()=>act("wave",2400),600);
+let idle;
+function mood(m,ms){
+ clearTimeout(idle);faces.forEach(f=>f.dataset.mood=m);
+ if(m!=="talk"&&m!=="think")idle=setTimeout(()=>{if(m==="calm")mood("sleep");else mood("calm")},ms||(m==="calm"?30000:2500));
+}
+// голос: синтез речи браузера; если его нет — короткие «роботские» сигналы
+let sound=true,ac,talkTimer;
+try{sound=localStorage.getItem("ib-sound")!=="0"}catch(e){}
+function beeps(n){
+ try{ac=ac||new AudioContext();ac.resume();for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type="triangle";o.frequency.value=380+Math.random()*420;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.1)}}catch(e){}
+}
+function hush(){clearTimeout(talkTimer);try{speechSynthesis.cancel()}catch(e){}}
+// выше в списке — более естественные голоса
+const rank=v=>(/natural|neural|premium|enhanced|улучш/i.test(v.name+v.voiceURI)?8:0)+(/google|online/i.test(v.name)?4:0)+(/milena|yuri|katya|svetlana|dmitry|милена|юрий|катя/i.test(v.name)?2:0)-(/espeak|compact|eloquence/i.test(v.name+v.voiceURI)?10:0);
+function ruVoices(){try{return speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith("ru")).sort((a,b)=>rank(b)-rank(a))}catch(e){return []}}
+function chosen(){let n="";try{n=localStorage.getItem("ib-voice")||""}catch(e){}return Math.max(0,ruVoices().findIndex(v=>v.name===n))}
+function fillVoices(){const sel=document.getElementById("voice"),v=ruVoices();sel.hidden=v.length<2;sel.innerHTML="";v.forEach(x=>{const o=document.createElement("option");o.textContent=x.name;sel.appendChild(o)});sel.selectedIndex=chosen()}
+const STYLES={clear:[.9,1.05,"Чёткий"],soft:[.95,1.18,"Мягкий"],fast:[1.12,1.08,"Бодрый"]};
+function style(){let k="clear";try{k=localStorage.getItem("ib-style")||k}catch(e){}return STYLES[k]||STYLES.clear}
+function speak(text,after){
+ hush();
+ const clean=text.replace(/→[^\n]*/g,"").replace(/[\p{Extended_Pictographic}\uFE0F]/gu,"").trim();
+ mood("talk");
+ let finished=false;const end=()=>{if(finished)return;finished=true;mood(after||"happy")};
+ const length=Math.min(9000,600+clean.length*70);
+ talkTimer=setTimeout(end,sound?length+4000:Math.min(length,2500));
+ if(!sound)return;
+ try{
+  const voice=ruVoices()[chosen()];
+  const parts=clean.replace(/NGFW/g,"эн-джи-эф-дабл-ю").replace(/DDoS/gi,"ди-дос").replace(/MFA/g,"эм-эф-эй").replace(/SIEM/g,"сием").replace(/VPN/g,"ви-пи-эн").replace(/DMZ/g,"дэ-эм-зэ").replace(/CVV/g,"си-ви-ви").replace(/Wi-Fi/g,"вай-фай").replace(/(\d)%/g,"$1 процентов").replace(/\s—\s/g,", ").replace(/[«»()]/g," ").split(/(?<=[.!?:])\s+|\n+/).filter(x=>x.trim());
+  if(!parts.length)return end();
+  let started=false;
+  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang="ru-RU";if(voice)u.voice=voice;u.pitch=style()[1];u.rate=style()[0];u.volume=1;u.onstart=()=>started=true;if(i===parts.length-1)u.onend=()=>{clearTimeout(talkTimer);end()};speechSynthesis.speak(u)});
+  setTimeout(()=>{if(!started&&!finished&&!speechSynthesis.speaking)beeps(4)},1500);
+ }catch(e){beeps(4)}
+}
+// помощник: поиск по статьям и словарю, без внешних сервисов
+const bot=document.getElementById("bot"),chat=document.getElementById("chat"),log=document.getElementById("log"),ask=document.getElementById("ask");
+function say(content,me){const d=document.createElement("div");d.className="msg"+(me?" me":"");if(me)d.textContent=content;else d.innerHTML=content;log.appendChild(d);log.scrollTop=log.scrollHeight}
+const STOP=["что","такое","как","это","про","расскажи","мне","для","зачем","нужен","нужна","нужно","где","какой","какие","чем","ли","бывает","объясни","помоги","найди","о","об","а","и","в","на","с"];
+function answer(text){
+ const t=norm(text).replace(/[?!.,]/g," ").trim();
+ if(/^\/?course-\d+-test$|^exam$/.test(location.hash.slice(1))&&document.getElementById("send"))return "Идёт тест, поэтому подсказки выключены. Проверьте ответы, и я помогу разобрать тему 🙂";
+ if(/^(привет|здравствуй|добрый)/.test(t))return "Привет! Спросите про термин, угрозу или оборудование. Например: «что такое фишинг».";
+ if(/спасибо/.test(t))return "Пожалуйста!";
+ if(/прогресс|процент|сколько пройден/.test(t))return "Обучение пройдено на "+percent()+"%. Зачтено тем: "+topicsDone()+" из "+T.length+". <a href='#course'>Открыть обучение</a>";
+ if(/экзамен|тест|обучени|курс/.test(t))return "Сначала зачтите 8 тем (от 80% в тесте), затем откроется экзамен. <a href='#course'>Открыть обучение</a>";
+ const words=t.split(/\s+/).filter(w=>w&&!STOP.includes(w)).map(w=>w.length>4?w.slice(0,-2):w);
+ if(!words.length)return "Напишите, что вас интересует, например «резервные копии».";
+ const g=G.find(x=>words.every(w=>norm(x[0]).startsWith(w)));
+ const res=search(words.join(" ")).slice(0,3);
+ if(!g&&!res.length)return "Не нашёл ответа в справочнике. Попробуйте одно-два ключевых слова.";
+ return (g?"<b>"+g[0]+"</b>: "+g[1]+"<br>":res[0].lead!=="Раздел"?"<b>"+res[0].title+"</b>: "+res[0].lead+"<br>":"")+res.map(r=>"<a href='#"+r.id+"'>→ "+r.title+"</a>").join("<br>");
+}
+function send(text){
+ if(!text.trim())return;say(text,true);ask.value="";hush();mood("think");
+ // звук разрешается только после нажатия, поэтому «будим» его сразу
+ if(sound)try{ac=ac||new AudioContext();ac.resume();speechSynthesis.speak(new SpeechSynthesisUtterance(""))}catch(e){}
+ setTimeout(()=>{const a=answer(text);say(a);const d=log.lastChild;
+  speak((d&&d.innerText)||a.replace(/<br>/g,"\n").replace(/<[^>]+>/g," "),a.startsWith("Не нашёл")?"sad":a.startsWith("Идёт тест")?"wow":"happy")},700);
+}
+function openChat(o){chat.hidden=!o;if(o)act("wave");if(o)mood("happy");else hush();if(o&&!log.children.length)say("Привет, я Бип, помощник по справочнику. Задайте вопрос или выберите подсказку ниже.")}
+const mute=document.getElementById("mute");
+const icon=()=>{mute.textContent=sound?"🔊":"🔇";mute.setAttribute("aria-pressed",!sound)};icon();
+mute.addEventListener("click",()=>{sound=!sound;try{localStorage.setItem("ib-sound",sound?"1":"0")}catch(e){}icon();if(sound)speak("Звук включён");else{hush();mood("calm")}});
+const tone=document.getElementById("tone");try{tone.value=localStorage.getItem("ib-style")||"clear"}catch(e){}
+tone.addEventListener("change",()=>{try{localStorage.setItem("ib-style",tone.value)}catch(e){}sound=true;icon();speak("Привет! Вот так я теперь говорю.")});
+fillVoices();try{speechSynthesis.addEventListener("voiceschanged",fillVoices)}catch(e){}
+document.getElementById("voice").addEventListener("change",e=>{try{localStorage.setItem("ib-voice",e.target.value)}catch(x){}sound=true;icon();speak("Привет! Теперь я говорю этим голосом.")});
+faces.forEach(f=>f.closest("#chat")&&f.addEventListener("click",()=>speak("Бип-бип! Щекотно.","wow")));
+mood("calm");
+bot.addEventListener("click",()=>{if(dragged){dragged=false;return}openChat(chat.hidden)});
+document.getElementById("close").addEventListener("click",()=>openChat(false));
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();send(ask.value)});
+document.getElementById("chips").addEventListener("click",e=>{if(e.target.tagName==="BUTTON")send(e.target.textContent)});
+log.addEventListener("click",e=>{if(e.target.closest("a"))openChat(false)});
+
+function confetti(){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ for(let i=0;i<60;i++){const c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background="hsl("+Math.random()*360+" 85% 55%)";c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
+}
+function showResult(out,ok,total,next){
+ const pct=Math.round(ok/total*100),pass=ok/total>=PASS;
+ const [icon,word,color]=pct>=95?["🏆","Отлично","#1a9e50"]:pass?["🎉","Хорошо, зачтено","#1a9e50"]:pct>=60?["💪","Почти получилось","#d98a00"]:["📚","Стоит повторить","#d64040"];
+ const stars=pct>=95?3:pct>=80?2:pct>=60?1:0;
+ out.innerHTML="<div class='result'><div class='ring' style='--c:"+color+"'><b>0%</b></div><div class='stars'>"+[0,1,2].map(i=>"<span style='animation-delay:"+(.4+i*.25)+"s' class='"+(i<stars?"lit":"")+"'>★</span>").join("")+"</div><h2>"+icon+" "+word+"</h2><p>Верно: <b>"+ok+"</b> · Ошибок: <b>"+(total-ok)+"</b> · Проходной балл: 80%</p></div>"+bar()+next+"<p><button class='btn ghost' id='again'>Пройти тест заново</button></p><p>Ниже ошибки отмечены красным, верные ответы — зелёным.</p>";
+ const ring=out.querySelector(".ring"),num=ring.querySelector("b");let v=0;
+ const step=()=>{v=Math.min(pct,v+2);ring.style.setProperty("--p",v);num.textContent=v+"%";if(v<pct)requestAnimationFrame(step)};step();
+ out.scrollIntoView({behavior:"smooth",block:"start"});
+ if(pass){confetti();setTimeout(()=>reward(null,true),300)}
+ act(pass?"dance":"shake",2500);
+ speak("Результат "+pct+" процентов. "+any(pass?PRAISE:CHEERUP),pass?"joy":"sad");
+ if(!pass)toast("💪 "+any(CHEERUP));
+}
+
+// награды: скины открываются за выполненные задания и сданные тесты
+let wins={};try{wins=JSON.parse(localStorage.getItem("ib-wins"))||{}}catch(e){}
+let skin="base";try{skin=localStorage.getItem("ib-skin")||"base"}catch(e){}
+const points=()=>Object.keys(wins).length+topicsDone()+(passed("exam")?1:0);
+// [код, название, нужно наград, цвет корпуса, цвет деталей, свечение, аксессуар]
+const SKINS=[["base","Классический",0,"#dbe6f3","#8fa3bb","#5ee6ff",""],
+["mint","Мятный",1,"#c9f2dd","#4fae85","#7dffb8","<path d='M24 24q26-24 52 0z' fill='#12803d'/><rect x='62' y='19' width='30' height='7' rx='3' fill='#12803d'/>"],
+["detective","Детектив",3,"#ead9bd","#8b6b45","#ffd166","<path d='M20 26q30-34 60 0z' fill='#7a5230'/><rect x='10' y='23' width='80' height='7' rx='3' fill='#5c3d24'/>"],
+["ninja","Киберниндзя",5,"#3a4256","#1f2535","#ff5d73","<rect x='12' y='31' width='76' height='9' fill='#c62f2f'/><path d='M86 36l14 10-16-2z' fill='#c62f2f'/>"],
+["hero","Супергерой",8,"#cfe0ff","#3b6fd8","#ffffff","<path d='M27 40q23 8 46 0l-4 17q-19-8-38 0z' fill='#1d4ed8' opacity='.92'/>"],
+["king","Король защиты",12,"#ffe7a3","#c99a1e","#fff6b0","<path d='M27 25l-3-22 15 11 11-14 11 14 15-11-3 22z' fill='#f5b301' stroke='#a87700' stroke-width='2'/>"]];
+function applySkin(){
+ const k=SKINS.find(x=>x[0]===skin&&unlocked(x))||SKINS[0];
+ faces.forEach(f=>{if(f.classList)f.classList.toggle("gold",k[0]==="gold");f.style.setProperty("--body",k[3]);f.style.setProperty("--part",k[4]);f.style.setProperty("--glow",k[5]);
+  const head=f.querySelector&&f.querySelector(".head");if(!head)return;
+  let acc=head.querySelector(".acc");if(!acc){acc=document.createElementNS("http://www.w3.org/2000/svg","g");acc.setAttribute("class","acc");head.appendChild(acc)}acc.innerHTML=k[6]});
+}
+const PRAISE=["Отличная работа! Вы становитесь всё сильнее.","Так держать! Каждое задание делает вас внимательнее.","Супер! Мошенникам с вами будет непросто.","Молодец! Безопасность начинается с привычек.","Блестяще! Я вами горжусь."];
+const CHEERUP=["Ошибки — это часть обучения. Попробуйте ещё раз!","Вы уже ближе к цели. Не сдавайтесь!","Даже эксперты когда-то начинали. У вас получится!"];
+const any=a=>a[Math.floor(Math.random()*a.length)];
+function toast(t){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
+let had=null;
+function reward(key,quiet){
+ const before=had===null?points():had;
+ if(key)wins[key]=1;try{localStorage.setItem("ib-wins",JSON.stringify(wins))}catch(e){}
+ had=points();
+ if(isGold()&&!hadGold){hadGold=true;skin="gold";try{localStorage.setItem("ib-skin",skin)}catch(e){}applySkin();toast("🏆 Весь курс пройден! Открыт «Золотой Бип».");confetti();act("dance",4000);speak("Поздравляю! Вы прошли весь курс. Теперь я золотой Бип.","joy");return}
+ const got=SKINS.filter(x=>x[2]>before&&x[2]<=had).pop(),p=any(PRAISE);
+ if(got){toast("🎁 Новый скин: «"+got[1]+"». "+p);skin=got[0];try{localStorage.setItem("ib-skin",skin)}catch(e){}applySkin();act("spin",1200);if(!quiet)speak("Ура! Открыт новый скин. "+got[1],"joy")}
+ else{toast("⭐ "+p);if(!quiet){mood("joy");speak(p,"happy")}}
+}
+// каталог скинов
+SKINS.push(["gold","Золотой Бип",0,"#ffd54a","#b8860b","#fffbe0","<path d='M25 26l-4-24 16 12L50-3l13 17 16-12-4 24z' fill='#ffcc22' stroke='#8a6200' stroke-width='2'/><circle cx='50' cy='15' r='4' fill='#e0325a'/>"]);
+const ABOUT={base:"С него всё начинается.",mint:"Свежий образ с кепкой для первого успеха.",detective:"Замечает каждую подозрительную деталь.",ninja:"Тихо и быстро отражает атаки.",hero:"Маска для тех, кто защищает других.",king:"Знак большого опыта в защите.",gold:"Высшая награда: только для прошедших весь курс."};
+const isGold=()=>topicsDone()===T.length&&passed("exam");
+const unlocked=k=>k[0]==="gold"?isGold():k[2]<=points();
+const need=k=>k[0]==="gold"?"Зачтите все темы ("+topicsDone()+" из "+T.length+") и сдайте итоговый экзамен"+(passed("exam")?" ✅":""):"Наград: "+Math.min(points(),k[2])+" из "+k[2];
+let hadGold=null;
+const preview=k=>"<div class='face preview"+(k[0]==="gold"?" gold":"")+"' data-mood='"+(unlocked(k)?"happy":"sleep")+"' style='--body:"+k[3]+";--part:"+k[4]+";--glow:"+k[5]+"'>"+FACE.replace("0 0 100 92'","0 -6 100 158'").replace("aria-hidden='true'>","aria-hidden='true'>"+BODY).replace("</g></svg>",k[6]+"</g></svg>")+"</div>";
+function wardrobe(){
+ const open=SKINS.filter(unlocked).length;
+ return "<h1>Каталог скинов Бипа</h1><p>Открыто <b>"+open+" из "+SKINS.length+"</b>. Награды дают пройденные тренажёры и зачтённые темы.</p><progress max='"+SKINS.length+"' value='"+open+"'></progress><div class='catalog'>"+SKINS.map(k=>{const u=unlocked(k),on=skin===k[0]&&u;
+  return "<div class='skin"+(on?" on":"")+(u?"":" locked")+(k[0]==="gold"?" golden":"")+"'>"+preview(k)+"<b>"+k[1]+"</b><small>"+ABOUT[k[0]]+"</small><small>"+(u?"✅ Открыт":"🔒 "+need(k))+"</small><button type='button' class='btn' data-skin='"+k[0]+"'"+(!u||on?" disabled":"")+">"+(on?"Надет":u?"Надеть":"Закрыт")+"</button></div>"}).join("")+"</div>";
+}
+had=points();hadGold=isGold();if(hadGold){try{if(!localStorage.getItem("ib-skin"))skin="gold"}catch(e){}}applySkin();
+render();
+// стрелка «назад»: своя история переходов по страницам
+const back=document.getElementById("back");
+const here=()=>location.hash.slice(1)||"home";
+let trail=[],current=here(),goingBack=false;
+function showBack(){back.hidden=here()==="home"}
+back.addEventListener("click",()=>{
+ if(q.value){q.value="";render();return}
+ const to=trail.pop()||"home";goingBack=true;location.hash=to;
+});
+addEventListener("hashchange",()=>{if(!goingBack&&here()!==current)trail.push(current);goingBack=false;current=here();showBack()});
+showBack();
+
+// Бип: скрытие, перетаскивание и взгляд за пальцем
+const hideBtn=document.getElementById("hide"),showBtn=document.getElementById("unhide");
+function hideBot(o){robot.hidden=hideBtn.hidden=o;showBtn.hidden=!o;if(o){chat.hidden=true;hush()}else{act("jump",1900);mood("happy")}try{localStorage.setItem("ib-hidden",o?"1":"0")}catch(e){}}
+hideBtn.addEventListener("click",()=>hideBot(true));
+showBtn.addEventListener("click",()=>hideBot(false));
+try{if(localStorage.getItem("ib-hidden")==="1")hideBot(true)}catch(e){}
+let drag=null,dx=0,dy=0,dragged=false;
+const place=()=>[robot,hideBtn].forEach(el=>el.style.translate=dx+"px "+dy+"px");
+robot.addEventListener("pointerdown",e=>{dragged=false;drag={x:e.clientX,y:e.clientY,dx,dy};if(robot.setPointerCapture)robot.setPointerCapture(e.pointerId)});
+robot.addEventListener("pointermove",e=>{
+ if(!drag)return;const mx=e.clientX-drag.x,my=e.clientY-drag.y;
+ if(Math.abs(mx)+Math.abs(my)>8){dragged=true;robot.classList.add("held");mood("wow")}
+ if(!dragged)return;
+ dx=Math.min(0,Math.max(-(innerWidth-96),drag.dx+mx));dy=Math.min(0,Math.max(-(innerHeight-260),drag.dy+my));
+ robot.style.rotate=Math.max(-18,Math.min(18,e.movementX*2))+"deg";place();
+});
+["pointerup","pointercancel"].forEach(n=>robot.addEventListener(n,()=>{if(drag&&dragged){act("land",700);mood("happy")}drag=null;robot.classList.remove("held");robot.style.rotate=""}));
+addEventListener("pointermove",look);addEventListener("pointerdown",look);
+function look(e){
+ if(!robot.getBoundingClientRect||robot.hidden)return;const r=robot.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/3,d=Math.hypot(x,y)||1;
+ robot.style.setProperty("--ex",(x/d*3.5)+"px");robot.style.setProperty("--ey",(y/d*3)+"px");robot.style.setProperty("--tilt",Math.max(-7,Math.min(7,x/30))+"deg");
+}
+addEventListener("scroll",()=>{if(!robot.dataset.act&&!drag)act("stretch",600)},{passive:true});
+</script>
+</body>
+</html>
